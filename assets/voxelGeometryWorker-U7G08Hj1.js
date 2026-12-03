@@ -4,7 +4,7 @@
         return document.createElementNS("http://www.w3.org/1999/xhtml", o);
     }
     const Bt = {};
-    function Li(o) {
+    function Ri(o) {
         const e = o[0];
         if (typeof e == "string" && e.startsWith("TSL:")) {
             const t = o[1];
@@ -12,8 +12,8 @@
         }
         return o;
     }
-    function z(...o) {
-        o = Li(o);
+    function N(...o) {
+        o = Ri(o);
         const e = "THREE." + o.shift();
         {
             const t = o[0];
@@ -21,7 +21,7 @@
         }
     }
     function Vt(...o) {
-        o = Li(o);
+        o = Ri(o);
         const e = "THREE." + o.shift();
         {
             const t = o[0];
@@ -30,9 +30,9 @@
     }
     function Ye(...o) {
         const e = o.join(" ");
-        e in Bt || (Bt[e] = !0, z(...o));
+        e in Bt || (Bt[e] = !0, N(...o));
     }
-    class Nt {
+    class zt {
         addEventListener(e, t) {
             this._listeners === void 0 && (this._listeners = {});
             const i = this._listeners;
@@ -531,7 +531,7 @@
             yield this.x, yield this.y;
         }
     }
-    class Ee {
+    class we {
         constructor(e = 0, t = 0, i = 0, n = 1){
             this.isQuaternion = !0, this._x = e, this._y = t, this._z = i, this._w = n;
         }
@@ -611,7 +611,7 @@
                     this._x = m * c * u - l * f * d, this._y = l * f * u - m * c * d, this._z = l * c * d + m * f * u, this._w = l * c * u + m * f * d;
                     break;
                 default:
-                    z("Quaternion: .setFromEuler() encountered an unknown order: " + r);
+                    N("Quaternion: .setFromEuler() encountered an unknown order: " + r);
             }
             return t === !0 && this._onChangeCallback(), this;
         }
@@ -990,8 +990,8 @@
             yield this.x, yield this.y, yield this.z;
         }
     }
-    const Je = new F, Gt = new Ee;
-    class we {
+    const Je = new F, Gt = new we;
+    class be {
         static{
             this.prototype.isMatrix3 = !0;
         }
@@ -1033,8 +1033,8 @@
             return this.multiplyMatrices(e, this);
         }
         multiplyMatrices(e, t) {
-            const i = e.elements, n = t.elements, s = this.elements, r = i[0], a = i[3], h = i[6], l = i[1], c = i[4], u = i[7], m = i[2], f = i[5], d = i[8], p = n[0], x = n[3], g = n[6], y = n[1], _ = n[4], b = n[7], v = n[2], S = n[5], w = n[8];
-            return s[0] = r * p + a * y + h * v, s[3] = r * x + a * _ + h * S, s[6] = r * g + a * b + h * w, s[1] = l * p + c * y + u * v, s[4] = l * x + c * _ + u * S, s[7] = l * g + c * b + u * w, s[2] = m * p + f * y + d * v, s[5] = m * x + f * _ + d * S, s[8] = m * g + f * b + d * w, this;
+            const i = e.elements, n = t.elements, s = this.elements, r = i[0], a = i[3], h = i[6], l = i[1], c = i[4], u = i[7], m = i[2], f = i[5], d = i[8], p = n[0], x = n[3], g = n[6], y = n[1], _ = n[4], E = n[7], v = n[2], S = n[5], b = n[8];
+            return s[0] = r * p + a * y + h * v, s[3] = r * x + a * _ + h * S, s[6] = r * g + a * E + h * b, s[1] = l * p + c * y + u * v, s[4] = l * x + c * _ + u * S, s[7] = l * g + c * E + u * b, s[2] = m * p + f * y + d * v, s[5] = m * x + f * _ + d * S, s[8] = m * g + f * E + d * b, this;
         }
         multiplyScalar(e) {
             const t = this.elements;
@@ -1102,7 +1102,7 @@
             return new this.constructor().fromArray(this.elements);
         }
     }
-    const Ke = new we, $t = new we().set(.4123908, .3575843, .1804808, .212639, .7151687, .0721923, .0193308, .1191948, .9505322), qt = new we().set(3.2409699, -1.5373832, -.4986108, -.9692436, 1.8759675, .0415551, .0556301, -.203977, 1.0569715);
+    const Ke = new be, $t = new be().set(.4123908, .3575843, .1804808, .212639, .7151687, .0721923, .0193308, .1191948, .9505322), qt = new be().set(3.2409699, -1.5373832, -.4986108, -.9692436, 1.8759675, .0415551, .0556301, -.203977, 1.0569715);
     function ji() {
         const o = {
             enabled: !0,
@@ -1221,7 +1221,7 @@
                     width: e.width,
                     height: e.height
                 };
-            } else return z("ImageUtils.sRGBToLinear(): Unsupported image type. No color space conversion applied."), e;
+            } else return N("ImageUtils.sRGBToLinear(): Unsupported image type. No color space conversion applied."), e;
         }
     }
     let tn = 0;
@@ -1262,15 +1262,15 @@
             width: o.width,
             height: o.height,
             type: o.data.constructor.name
-        } : (z("Texture: Unable to serialize Texture."), {});
+        } : (N("Texture: Unable to serialize Texture."), {});
     }
     let sn = 0;
     const je = new F;
-    class ae extends Nt {
+    class ae extends zt {
         constructor(e = ae.DEFAULT_IMAGE, t = ae.DEFAULT_MAPPING, i = 1001, n = 1001, s = 1006, r = 1008, a = 1023, h = 1009, l = ae.DEFAULT_ANISOTROPY, c = ""){
             super(), this.isTexture = !0, Object.defineProperty(this, "id", {
                 value: sn++
-            }), this.uuid = Ge(), this.name = "", this.source = new nn(e), this.mipmaps = [], this.mapping = t, this.channel = 0, this.wrapS = i, this.wrapT = n, this.magFilter = s, this.minFilter = r, this.anisotropy = l, this.format = a, this.internalFormat = null, this.type = h, this.offset = new fe(0, 0), this.repeat = new fe(1, 1), this.center = new fe(0, 0), this.rotation = 0, this.matrixAutoUpdate = !0, this.matrix = new we, this.generateMipmaps = !0, this.mipmapsAutoUpdate = !0, this.premultiplyAlpha = !1, this.flipY = !0, this.unpackAlignment = 4, this.colorSpace = c, this.userData = {}, this.updateRanges = [], this.version = 0, this.onUpdate = null, this.renderTarget = null, this.isRenderTargetTexture = !1, this.isArrayTexture = !!(e && e.depth && e.depth > 1), this.pmremVersion = 0, this.isPMREMTexture = !1, this.normalized = !1;
+            }), this.uuid = Ge(), this.name = "", this.source = new nn(e), this.mipmaps = [], this.mapping = t, this.channel = 0, this.wrapS = i, this.wrapT = n, this.magFilter = s, this.minFilter = r, this.anisotropy = l, this.format = a, this.internalFormat = null, this.type = h, this.offset = new fe(0, 0), this.repeat = new fe(1, 1), this.center = new fe(0, 0), this.rotation = 0, this.matrixAutoUpdate = !0, this.matrix = new be, this.generateMipmaps = !0, this.mipmapsAutoUpdate = !0, this.premultiplyAlpha = !1, this.flipY = !0, this.unpackAlignment = 4, this.colorSpace = c, this.userData = {}, this.updateRanges = [], this.version = 0, this.onUpdate = null, this.renderTarget = null, this.isRenderTargetTexture = !1, this.isArrayTexture = !!(e && e.depth && e.depth > 1), this.pmremVersion = 0, this.isPMREMTexture = !1, this.normalized = !1;
         }
         get width() {
             return this.source.getSize(je).x;
@@ -1309,12 +1309,12 @@
             for(const t in e){
                 const i = e[t];
                 if (i === void 0) {
-                    z(`Texture.setValues(): parameter '${t}' has value of undefined.`);
+                    N(`Texture.setValues(): parameter '${t}' has value of undefined.`);
                     continue;
                 }
                 const n = this[t];
                 if (n === void 0) {
-                    z(`Texture.setValues(): property '${t}' does not exist.`);
+                    N(`Texture.setValues(): property '${t}' does not exist.`);
                     continue;
                 }
                 n && i && n.isVector2 && i.isVector2 || n && i && n.isVector3 && i.isVector3 || n && i && n.isMatrix3 && i.isMatrix3 ? n.copy(i) : this[t] = i;
@@ -1506,7 +1506,7 @@
         }
         lookAt(e, t, i) {
             const n = this.elements;
-            return P.subVectors(e, t), P.lengthSq() === 0 && (P.z = 1), P.normalize(), he.crossVectors(i, P), he.lengthSq() === 0 && (Math.abs(i.z) === 1 ? P.x += 1e-4 : P.z += 1e-4, P.normalize(), he.crossVectors(i, P)), he.normalize(), ze.crossVectors(P, he), n[0] = he.x, n[4] = ze.x, n[8] = P.x, n[1] = he.y, n[5] = ze.y, n[9] = P.y, n[2] = he.z, n[6] = ze.z, n[10] = P.z, this;
+            return U.subVectors(e, t), U.lengthSq() === 0 && (U.z = 1), U.normalize(), he.crossVectors(i, U), he.lengthSq() === 0 && (Math.abs(i.z) === 1 ? U.x += 1e-4 : U.z += 1e-4, U.normalize(), he.crossVectors(i, U)), he.normalize(), Ne.crossVectors(U, he), n[0] = he.x, n[4] = Ne.x, n[8] = U.x, n[1] = he.y, n[5] = Ne.y, n[9] = U.y, n[2] = he.z, n[6] = Ne.z, n[10] = U.z, this;
         }
         multiply(e) {
             return this.multiplyMatrices(this, e);
@@ -1515,16 +1515,16 @@
             return this.multiplyMatrices(e, this);
         }
         multiplyMatrices(e, t) {
-            const i = e.elements, n = t.elements, s = this.elements, r = i[0], a = i[4], h = i[8], l = i[12], c = i[1], u = i[5], m = i[9], f = i[13], d = i[2], p = i[6], x = i[10], g = i[14], y = i[3], _ = i[7], b = i[11], v = i[15], S = n[0], w = n[4], k = n[8], L = n[12], O = n[1], D = n[5], H = n[9], U = n[13], de = n[2], A = n[6], Ce = n[10], Te = n[14], Re = n[3], Le = n[7], Oe = n[11], Ie = n[15];
-            return s[0] = r * S + a * O + h * de + l * Re, s[4] = r * w + a * D + h * A + l * Le, s[8] = r * k + a * H + h * Ce + l * Oe, s[12] = r * L + a * U + h * Te + l * Ie, s[1] = c * S + u * O + m * de + f * Re, s[5] = c * w + u * D + m * A + f * Le, s[9] = c * k + u * H + m * Ce + f * Oe, s[13] = c * L + u * U + m * Te + f * Ie, s[2] = d * S + p * O + x * de + g * Re, s[6] = d * w + p * D + x * A + g * Le, s[10] = d * k + p * H + x * Ce + g * Oe, s[14] = d * L + p * U + x * Te + g * Ie, s[3] = y * S + _ * O + b * de + v * Re, s[7] = y * w + _ * D + b * A + v * Le, s[11] = y * k + _ * H + b * Ce + v * Oe, s[15] = y * L + _ * U + b * Te + v * Ie, this;
+            const i = e.elements, n = t.elements, s = this.elements, r = i[0], a = i[4], h = i[8], l = i[12], c = i[1], u = i[5], m = i[9], f = i[13], d = i[2], p = i[6], x = i[10], g = i[14], y = i[3], _ = i[7], E = i[11], v = i[15], S = n[0], b = n[4], D = n[8], R = n[12], O = n[1], k = n[5], H = n[9], P = n[13], de = n[2], A = n[6], Ce = n[10], Te = n[14], Le = n[3], Re = n[7], Oe = n[11], Ie = n[15];
+            return s[0] = r * S + a * O + h * de + l * Le, s[4] = r * b + a * k + h * A + l * Re, s[8] = r * D + a * H + h * Ce + l * Oe, s[12] = r * R + a * P + h * Te + l * Ie, s[1] = c * S + u * O + m * de + f * Le, s[5] = c * b + u * k + m * A + f * Re, s[9] = c * D + u * H + m * Ce + f * Oe, s[13] = c * R + u * P + m * Te + f * Ie, s[2] = d * S + p * O + x * de + g * Le, s[6] = d * b + p * k + x * A + g * Re, s[10] = d * D + p * H + x * Ce + g * Oe, s[14] = d * R + p * P + x * Te + g * Ie, s[3] = y * S + _ * O + E * de + v * Le, s[7] = y * b + _ * k + E * A + v * Re, s[11] = y * D + _ * H + E * Ce + v * Oe, s[15] = y * R + _ * P + E * Te + v * Ie, this;
         }
         multiplyScalar(e) {
             const t = this.elements;
             return t[0] *= e, t[4] *= e, t[8] *= e, t[12] *= e, t[1] *= e, t[5] *= e, t[9] *= e, t[13] *= e, t[2] *= e, t[6] *= e, t[10] *= e, t[14] *= e, t[3] *= e, t[7] *= e, t[11] *= e, t[15] *= e, this;
         }
         determinant() {
-            const e = this.elements, t = e[0], i = e[4], n = e[8], s = e[12], r = e[1], a = e[5], h = e[9], l = e[13], c = e[2], u = e[6], m = e[10], f = e[14], d = e[3], p = e[7], x = e[11], g = e[15], y = h * f - l * m, _ = a * f - l * u, b = a * m - h * u, v = r * f - l * c, S = r * m - h * c, w = r * u - a * c;
-            return t * (p * y - x * _ + g * b) - i * (d * y - x * v + g * S) + n * (d * _ - p * v + g * w) - s * (d * b - p * S + x * w);
+            const e = this.elements, t = e[0], i = e[4], n = e[8], s = e[12], r = e[1], a = e[5], h = e[9], l = e[13], c = e[2], u = e[6], m = e[10], f = e[14], d = e[3], p = e[7], x = e[11], g = e[15], y = h * f - l * m, _ = a * f - l * u, E = a * m - h * u, v = r * f - l * c, S = r * m - h * c, b = r * u - a * c;
+            return t * (p * y - x * _ + g * E) - i * (d * y - x * v + g * S) + n * (d * _ - p * v + g * b) - s * (d * E - p * S + x * b);
         }
         determinantAffine() {
             const e = this.elements, t = e[0], i = e[4], n = e[8], s = e[1], r = e[5], a = e[9], h = e[2], l = e[6], c = e[10];
@@ -1540,10 +1540,10 @@
             return e.isVector3 ? (n[12] = e.x, n[13] = e.y, n[14] = e.z) : (n[12] = e, n[13] = t, n[14] = i), this;
         }
         invert() {
-            const e = this.elements, t = e[0], i = e[1], n = e[2], s = e[3], r = e[4], a = e[5], h = e[6], l = e[7], c = e[8], u = e[9], m = e[10], f = e[11], d = e[12], p = e[13], x = e[14], g = e[15], y = t * a - i * r, _ = t * h - n * r, b = t * l - s * r, v = i * h - n * a, S = i * l - s * a, w = n * l - s * h, k = c * p - u * d, L = c * x - m * d, O = c * g - f * d, D = u * x - m * p, H = u * g - f * p, U = m * g - f * x, de = y * U - _ * H + b * D + v * O - S * L + w * k;
+            const e = this.elements, t = e[0], i = e[1], n = e[2], s = e[3], r = e[4], a = e[5], h = e[6], l = e[7], c = e[8], u = e[9], m = e[10], f = e[11], d = e[12], p = e[13], x = e[14], g = e[15], y = t * a - i * r, _ = t * h - n * r, E = t * l - s * r, v = i * h - n * a, S = i * l - s * a, b = n * l - s * h, D = c * p - u * d, R = c * x - m * d, O = c * g - f * d, k = u * x - m * p, H = u * g - f * p, P = m * g - f * x, de = y * P - _ * H + E * k + v * O - S * R + b * D;
             if (de === 0) return this.set(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
             const A = 1 / de;
-            return e[0] = (a * U - h * H + l * D) * A, e[1] = (n * H - i * U - s * D) * A, e[2] = (p * w - x * S + g * v) * A, e[3] = (m * S - u * w - f * v) * A, e[4] = (h * O - r * U - l * L) * A, e[5] = (t * U - n * O + s * L) * A, e[6] = (x * b - d * w - g * _) * A, e[7] = (c * w - m * b + f * _) * A, e[8] = (r * H - a * O + l * k) * A, e[9] = (i * O - t * H - s * k) * A, e[10] = (d * S - p * b + g * y) * A, e[11] = (u * b - c * S - f * y) * A, e[12] = (a * L - r * D - h * k) * A, e[13] = (t * D - i * L + n * k) * A, e[14] = (p * _ - d * v - x * y) * A, e[15] = (c * v - u * _ + m * y) * A, this;
+            return e[0] = (a * P - h * H + l * k) * A, e[1] = (n * H - i * P - s * k) * A, e[2] = (p * b - x * S + g * v) * A, e[3] = (m * S - u * b - f * v) * A, e[4] = (h * O - r * P - l * R) * A, e[5] = (t * P - n * O + s * R) * A, e[6] = (x * E - d * b - g * _) * A, e[7] = (c * b - m * E + f * _) * A, e[8] = (r * H - a * O + l * D) * A, e[9] = (i * O - t * H - s * D) * A, e[10] = (d * S - p * E + g * y) * A, e[11] = (u * E - c * S - f * y) * A, e[12] = (a * R - r * k - h * D) * A, e[13] = (t * k - i * R + n * D) * A, e[14] = (p * _ - d * v - x * y) * A, e[15] = (c * v - u * _ + m * y) * A, this;
         }
         scale(e) {
             const t = this.elements, i = e.x, n = e.y, s = e.z;
@@ -1579,8 +1579,8 @@
             return this.set(1, i, s, 0, e, 1, r, 0, t, n, 1, 0, 0, 0, 0, 1), this;
         }
         compose(e, t, i) {
-            const n = this.elements, s = t._x, r = t._y, a = t._z, h = t._w, l = s + s, c = r + r, u = a + a, m = s * l, f = s * c, d = s * u, p = r * c, x = r * u, g = a * u, y = h * l, _ = h * c, b = h * u, v = i.x, S = i.y, w = i.z;
-            return n[0] = (1 - (p + g)) * v, n[1] = (f + b) * v, n[2] = (d - _) * v, n[3] = 0, n[4] = (f - b) * S, n[5] = (1 - (m + g)) * S, n[6] = (x + y) * S, n[7] = 0, n[8] = (d + _) * w, n[9] = (x - y) * w, n[10] = (1 - (m + p)) * w, n[11] = 0, n[12] = e.x, n[13] = e.y, n[14] = e.z, n[15] = 1, this;
+            const n = this.elements, s = t._x, r = t._y, a = t._z, h = t._w, l = s + s, c = r + r, u = a + a, m = s * l, f = s * c, d = s * u, p = r * c, x = r * u, g = a * u, y = h * l, _ = h * c, E = h * u, v = i.x, S = i.y, b = i.z;
+            return n[0] = (1 - (p + g)) * v, n[1] = (f + E) * v, n[2] = (d - _) * v, n[3] = 0, n[4] = (f - E) * S, n[5] = (1 - (m + g)) * S, n[6] = (x + y) * S, n[7] = 0, n[8] = (d + _) * b, n[9] = (x - y) * b, n[10] = (1 - (m + p)) * b, n[11] = 0, n[12] = e.x, n[13] = e.y, n[14] = e.z, n[15] = 1, this;
         }
         decompose(e, t, i) {
             const n = this.elements;
@@ -1625,7 +1625,7 @@
             return e[t] = i[0], e[t + 1] = i[1], e[t + 2] = i[2], e[t + 3] = i[3], e[t + 4] = i[4], e[t + 5] = i[5], e[t + 6] = i[6], e[t + 7] = i[7], e[t + 8] = i[8], e[t + 9] = i[9], e[t + 10] = i[10], e[t + 11] = i[11], e[t + 12] = i[12], e[t + 13] = i[13], e[t + 14] = i[14], e[t + 15] = i[15], e;
         }
     }
-    const ve = new F, J = new ue, on = new F(0, 0, 0), an = new F(1, 1, 1), he = new F, ze = new F, P = new F, Xt = new ue, Yt = new Ee;
+    const ve = new F, J = new ue, on = new F(0, 0, 0), an = new F(1, 1, 1), he = new F, Ne = new F, U = new F, Xt = new ue, Yt = new we;
     class Ae {
         constructor(e = 0, t = 0, i = 0, n = Ae.DEFAULT_ORDER){
             this.isEuler = !0, this._x = e, this._y = t, this._z = i, this._order = n;
@@ -1685,7 +1685,7 @@
                     this._z = Math.asin(-M(r, -1, 1)), Math.abs(r) < .9999999 ? (this._x = Math.atan2(m, l), this._y = Math.atan2(a, s)) : (this._x = Math.atan2(-c, f), this._y = 0);
                     break;
                 default:
-                    z("Euler: .setFromRotationMatrix() encountered an unknown order: " + t);
+                    N("Euler: .setFromRotationMatrix() encountered an unknown order: " + t);
             }
             return this._order = t, i === !0 && this._onChangeCallback(), this;
         }
@@ -1746,7 +1746,7 @@
         }
     }
     let hn = 0;
-    const Zt = new F, ye = new Ee, se = new ue, Ne = new F, Fe = new F, cn = new F, un = new Ee, Jt = new F(1, 0, 0), Kt = new F(0, 1, 0), Qt = new F(0, 0, 1), jt = {
+    const Zt = new F, ye = new we, se = new ue, ze = new F, Fe = new F, cn = new F, un = new we, Jt = new F(1, 0, 0), Kt = new F(0, 1, 0), Qt = new F(0, 0, 1), jt = {
         type: "added"
     }, dn = {
         type: "removed"
@@ -1757,12 +1757,12 @@
         type: "childremoved",
         child: null
     };
-    class me extends Nt {
+    class me extends zt {
         constructor(){
             super(), this.isObject3D = !0, Object.defineProperty(this, "id", {
                 value: hn++
             }), this.uuid = Ge(), this.name = "", this.type = "Object3D", this.parent = null, this.children = [], this.up = me.DEFAULT_UP.clone();
-            const e = new F, t = new Ae, i = new Ee, n = new F(1, 1, 1);
+            const e = new F, t = new Ae, i = new we, n = new F(1, 1, 1);
             function s() {
                 i.setFromEuler(t, !1);
             }
@@ -1794,7 +1794,7 @@
                     value: new ue
                 },
                 normalMatrix: {
-                    value: new we
+                    value: new be
                 }
             }), this.matrix = new ue, this.matrixWorld = new ue, this.matrixAutoUpdate = me.DEFAULT_MATRIX_AUTO_UPDATE, this.matrixWorldAutoUpdate = me.DEFAULT_MATRIX_WORLD_AUTO_UPDATE, this.matrixWorldNeedsUpdate = !1, this.layers = new ln, this.visible = !0, this.castShadow = !1, this.receiveShadow = !1, this.frustumCulled = !0, this.renderOrder = 0, this.animations = [], this.customDepthMaterial = void 0, this.customDistanceMaterial = void 0, this.static = !1, this.userData = {}, this.pivot = null;
         }
@@ -1854,9 +1854,9 @@
             return this.updateWorldMatrix(!0, !1), e.applyMatrix4(se.copy(this.matrixWorld).invert());
         }
         lookAt(e, t, i) {
-            e.isVector3 ? Ne.copy(e) : Ne.set(e, t, i);
+            e.isVector3 ? ze.copy(e) : ze.set(e, t, i);
             const n = this.parent;
-            this.updateWorldMatrix(!0, !1), Fe.setFromMatrixPosition(this.matrixWorld), this.isCamera || this.isLight ? se.lookAt(Fe, Ne, this.up) : se.lookAt(Ne, Fe, this.up), this.quaternion.setFromRotationMatrix(se), n && (se.extractRotation(n.matrixWorld), ye.setFromRotationMatrix(se), this.quaternion.premultiply(ye.invert()));
+            this.updateWorldMatrix(!0, !1), Fe.setFromMatrixPosition(this.matrixWorld), this.isCamera || this.isLight ? se.lookAt(Fe, ze, this.up) : se.lookAt(ze, Fe, this.up), this.quaternion.setFromRotationMatrix(se), n && (se.extractRotation(n.matrixWorld), ye.setFromRotationMatrix(se), this.quaternion.premultiply(ye.invert()));
         }
         add(e) {
             if (arguments.length > 1) {
@@ -2198,7 +2198,7 @@
         h: 0,
         s: 0,
         l: 0
-    }, ke = {
+    }, De = {
         h: 0,
         s: 0,
         l: 0
@@ -2236,7 +2236,7 @@
         }
         setStyle(e, t = I) {
             function i(s) {
-                s !== void 0 && parseFloat(s) < 1 && z("Color: Alpha component of " + e + " will be ignored.");
+                s !== void 0 && parseFloat(s) < 1 && N("Color: Alpha component of " + e + " will be ignored.");
             }
             let n;
             if (n = /^(\w+)\(([^\)]*)\)/.exec(e)) {
@@ -2253,19 +2253,19 @@
                         if (s = /^\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*,\s*(\d+(?:\.\d+)?|\.\d+)\%\s*,\s*(\d+(?:\.\d+)?|\.\d+)\%\s*(?:,\s*(\d+(?:\.\d+)?|\.\d+)\s*)?$/.exec(a)) return i(s[4]), this.setHSL(parseFloat(s[1]) / 360, parseFloat(s[2]) / 100, parseFloat(s[3]) / 100, t);
                         break;
                     default:
-                        z("Color: Unknown color model " + e);
+                        N("Color: Unknown color model " + e);
                 }
             } else if (n = /^\#([A-Fa-f\d]+)$/.exec(e)) {
                 const s = n[1], r = s.length;
                 if (r === 3) return this.setRGB(parseInt(s.charAt(0), 16) / 15, parseInt(s.charAt(1), 16) / 15, parseInt(s.charAt(2), 16) / 15, t);
                 if (r === 6) return this.setHex(parseInt(s, 16), t);
-                z("Color: Invalid hex color " + e);
+                N("Color: Invalid hex color " + e);
             } else if (e && e.length > 0) return this.setColorName(e, t);
             return this;
         }
         setColorName(e, t = I) {
             const i = Oi[e.toLowerCase()];
-            return i !== void 0 ? this.setHex(i, t) : z("Color: Unknown color " + e), this;
+            return i !== void 0 ? this.setHex(i, t) : N("Color: Unknown color " + e), this;
         }
         clone() {
             return new this.constructor(this.r, this.g, this.b);
@@ -2350,8 +2350,8 @@
             return this.r = e.r + (t.r - e.r) * i, this.g = e.g + (t.g - e.g) * i, this.b = e.b + (t.b - e.b) * i, this;
         }
         lerpHSL(e, t) {
-            this.getHSL(ce), e.getHSL(ke);
-            const i = Ze(ce.h, ke.h, t), n = Ze(ce.s, ke.s, t), s = Ze(ce.l, ke.l, t);
+            this.getHSL(ce), e.getHSL(De);
+            const i = Ze(ce.h, De.h, t), n = Ze(ce.s, De.s, t), s = Ze(ce.l, De.l, t);
             return this.setHSL(i, n, s), this;
         }
         setFromVector3(e) {
@@ -2382,7 +2382,7 @@
     }
     const T = new le;
     le.NAMES = Oi;
-    const it = new F, fn = new F, mn = new we;
+    const it = new F, fn = new F, mn = new be;
     class pn {
         constructor(e = new F(1, 0, 0), t = 0){
             this.isPlane = !0, this.normal = e, this.constant = t;
@@ -2462,7 +2462,7 @@
         }
     }
     let gn = 0;
-    class Ii extends Nt {
+    class Ii extends zt {
         constructor(){
             super(), this.isMaterial = !0, Object.defineProperty(this, "id", {
                 value: gn++
@@ -2483,12 +2483,12 @@
             if (e !== void 0) for(const t in e){
                 const i = e[t];
                 if (i === void 0) {
-                    z(`Material: parameter '${t}' has value of undefined.`);
+                    N(`Material: parameter '${t}' has value of undefined.`);
                     continue;
                 }
                 const n = this[t];
                 if (n === void 0) {
-                    z(`Material: '${t}' is not a property of THREE.${this.type}.`);
+                    N(`Material: '${t}' is not a property of THREE.${this.type}.`);
                     continue;
                 }
                 n && n.isColor ? n.set(i) : n && n.isVector2 && i && i.isVector2 || n && n.isEuler && i && i.isEuler || n && n.isVector3 && i && i.isVector3 ? n.copy(i) : this[t] = i;
@@ -2555,7 +2555,7 @@
             e === !0 && this.version++;
         }
     }
-    class R extends Ii {
+    class L extends Ii {
         constructor(e){
             super(), this.isMeshStandardMaterial = !0, this.type = "MeshStandardMaterial", this.defines = {
                 STANDARD: ""
@@ -2634,7 +2634,7 @@
         }
     }
     const yn = new vn;
-    class kt {
+    class Dt {
         constructor(e){
             this.manager = e !== void 0 ? e : yn, this.crossOrigin = "anonymous", this.withCredentials = !1, this.path = "", this.resourcePath = "", this.requestHeader = {}, this.priority = "auto", this.cache = "default", typeof __THREE_DEVTOOLS__ < "u" && __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("observe", {
                 detail: this
@@ -2673,9 +2673,9 @@
             return this;
         }
     }
-    kt.DEFAULT_MATERIAL_NAME = "__DEFAULT";
+    Dt.DEFAULT_MATERIAL_NAME = "__DEFAULT";
     const Se = new WeakMap;
-    class _n extends kt {
+    class _n extends Dt {
         constructor(e){
             super(e);
         }
@@ -2720,7 +2720,7 @@
             return a.addEventListener("load", h, !1), a.addEventListener("error", l, !1), e.slice(0, 5) !== "data:" && this.crossOrigin !== void 0 && (a.crossOrigin = this.crossOrigin), nt.add(`image:${e}`, a), s.manager.itemStart(e), a.fetchPriority = this.priority, a.src = e, a;
         }
     }
-    class pe extends kt {
+    class pe extends Dt {
         constructor(e){
             super(e);
         }
@@ -2736,23 +2736,45 @@
             revision: "187"
         }
     }));
-    typeof window < "u" && (window.__THREE__ ? z("WARNING: Multiple instances of Three.js being imported.") : window.__THREE__ = "187");
+    typeof window < "u" && (window.__THREE__ ? N("WARNING: Multiple instances of Three.js being imported.") : window.__THREE__ = "187");
     const Sn = 256;
     function Mn(o, e = Sn) {
         let t = 1;
         for(; Math.ceil(o / t) > e;)t *= 2;
         return t;
     }
-    let zi = {
+    let Ni = {
         editorColors: new Map
     };
-    function wn(o) {
-        zi = o;
+    function bn(o) {
+        Ni = o;
     }
     function Fn(o) {
-        return zi.editorColors.get(o);
+        return Ni.editorColors.get(o);
     }
-    const bn = .25, We = {
+    const En = `
+	struct VoxelLightBox {
+		highp sampler3D texture;
+		vec3 origin;
+		vec3 size;
+	};
+	struct VoxelLightVolumes {
+		VoxelLightBox sky;
+		VoxelLightBox glow;
+	};
+	uniform VoxelLightVolumes voxelLightVolumes;
+
+	vec3 sampleLightBox(VoxelLightBox box, vec3 p, vec3 outside) {
+		vec3 offset = p - box.origin;
+		if (any(lessThan(offset, vec3(0.0))) || any(greaterThanEqual(offset, box.size))) return outside;
+		return textureLod(box.texture, offset / box.size, 0.0).rgb;
+	}
+	vec4 sampleVoxelLightVolumes(vec3 p) {
+		float sky = sampleLightBox(voxelLightVolumes.sky, p, vec3(1.0)).r;
+		vec3 glow = sampleLightBox(voxelLightVolumes.glow, p, vec3(0.0));
+		return vec4(glow, sky);
+	}
+`, wn = .25, We = {
         SKY_RADIUS_TILES: 3,
         GLOW_RADIUS_TILES: 5,
         SKY_FLOOR: .15,
@@ -2763,7 +2785,7 @@
     ], B = [
         "vVoxelAoWorldPosition = (modelMatrix * vec4(transformed, 1.0)).xyz;",
         "vVoxelAoWorldNormal = normalize(mat3(modelMatrix) * normal);"
-    ], Ni = (o)=>[
+    ], zi = (o)=>[
             "uniform highp sampler3D voxelAoOccupancy;",
             "uniform vec3 voxelAoOrigin;",
             "uniform vec3 voxelAoSize;",
@@ -2792,11 +2814,11 @@
             "	float occ = sides / 4.0;",
             `	return mix(${o.toFixed(2)}, 1.0, 1.0 - occ);`,
             "}"
-        ], En = Ni(.45), An = Ni(.52);
-    function N(o = !1) {
-        return o ? An : En;
+        ], An = zi(.45), Cn = zi(.52);
+    function z(o = !1) {
+        return o ? Cn : An;
     }
-    const E = "computeVoxelAo(vVoxelAoWorldPosition, vVoxelAoWorldNormal)";
+    const w = "computeVoxelAo(vVoxelAoWorldPosition, vVoxelAoWorldNormal)";
     function V(o, e) {
         o.uniforms.voxelAoOccupancy = {
             value: e.texture
@@ -2805,36 +2827,21 @@
         }, o.uniforms.voxelAoSize = {
             value: e.size
         }, o.uniforms.voxelAoRadius = {
-            value: bn
+            value: wn
         }, o.uniforms.voxelAoVoxelSize = {
             value: e.voxelSize
         };
     }
-    function Cn(o, e) {
+    function Tn(o, e) {
         if (o.fragmentShader.includes("uniform vec3 voxelAoOrigin;")) {
             if (!o.fragmentShader.includes("void main() {") || !o.fragmentShader.includes("#include <lights_fragment_maps>")) {
                 console.warn("Voxel light: shader anchor missing; light field is off");
                 return;
             }
-            o.uniforms.voxelSkyField = {
-                value: e.sky.texture
-            }, o.uniforms.voxelSkyOrigin = {
-                value: e.sky.origin
-            }, o.uniforms.voxelSkySize = {
-                value: e.sky.size
-            }, o.uniforms.voxelGlowField = {
-                value: e.glow.texture
-            }, o.uniforms.voxelGlowOrigin = {
-                value: e.glow.origin
-            }, o.uniforms.voxelGlowSize = {
-                value: e.glow.size
+            o.uniforms.voxelLightVolumes = {
+                value: e
             }, o.fragmentShader = o.fragmentShader.replace("void main() {", [
-                "uniform highp sampler3D voxelSkyField;",
-                "uniform vec3 voxelSkyOrigin;",
-                "uniform vec3 voxelSkySize;",
-                "uniform highp sampler3D voxelGlowField;",
-                "uniform vec3 voxelGlowOrigin;",
-                "uniform vec3 voxelGlowSize;",
+                En,
                 "bool voxelLightInBox(vec3 uvw) {",
                 "	return all(greaterThanEqual(uvw, vec3(0.0))) && all(lessThanEqual(uvw, vec3(1.0)));",
                 "}",
@@ -2842,12 +2849,8 @@
                 "	vec3 p = worldPos + normal * (voxelAoVoxelSize * 0.5);",
                 "	vec3 uvw = (p - voxelAoOrigin) / voxelAoSize;",
                 "	if (!voxelLightInBox(uvw)) return vec4(0.0, 0.0, 0.0, 1.0);",
-                "	vec3 skyUvw = (p - voxelSkyOrigin) / voxelSkySize;",
-                "	float sky = voxelLightInBox(skyUvw) ? textureLod(voxelSkyField, skyUvw, 0.0).r : 1.0;",
-                "	vec3 glowUvw = (p - voxelGlowOrigin) / voxelGlowSize;",
-                "	vec3 glow = voxelLightInBox(glowUvw) ? textureLod(voxelGlowField, glowUvw, 0.0).rgb : vec3(0.0);",
                 "	float openShare = max(1.0 - textureLod(voxelAoOccupancy, uvw, 0.0).r, 0.25);",
-                "	return min(vec4(glow, sky) / openShare, vec4(1.0));",
+                "	return min(sampleVoxelLightVolumes(p) / openShare, vec4(1.0));",
                 "}",
                 "void main() {"
             ].join(`
@@ -2864,28 +2867,28 @@
 `));
         }
     }
-    const Tn = {
+    const Ln = {
         DEFAULT: 1.25
     }, ge = {
         ROUGHNESS: .85,
         METALNESS: 0
-    }, Pe = {
-        RADIUS: Tn.DEFAULT,
+    }, Ue = {
+        RADIUS: Ln.DEFAULT,
         CONE_SCALE: 2.6,
         FEATHER: .7,
         ACTOR_MARGIN: .6
     };
-    let De = null;
+    let ke = null;
     function Rn() {
-        if (De) return De;
+        if (ke) return ke;
         const o = new Uint8Array(4), e = new rn(o, 1, 1, 1);
-        return e.format = 1023, e.type = 1009, e.magFilter = 1003, e.minFilter = 1003, e.wrapS = 1001, e.wrapT = 1001, e.wrapR = 1001, e.generateMipmaps = !1, e.needsUpdate = !0, De = {
+        return e.format = 1023, e.type = 1009, e.magFilter = 1003, e.minFilter = 1003, e.wrapS = 1001, e.wrapT = 1001, e.wrapR = 1001, e.generateMipmaps = !1, e.needsUpdate = !0, ke = {
             texture: e,
             data: o,
             width: 1,
             heightLevels: 1,
             length: 1
-        }, De;
+        }, ke;
     }
     const Q = [
         "attribute float tileHeight;",
@@ -2946,7 +2949,7 @@
             value: e ? 1 : 0
         };
     }
-    function Ln() {
+    function On() {
         return {
             enabled: {
                 value: 0
@@ -2958,13 +2961,13 @@
                 value: new F
             },
             radius: {
-                value: Pe.RADIUS
+                value: Ue.RADIUS
             },
             coneScale: {
-                value: Pe.CONE_SCALE
+                value: Ue.CONE_SCALE
             },
             feather: {
-                value: Pe.FEATHER
+                value: Ue.FEATHER
             },
             cutY: {
                 value: 0
@@ -2975,8 +2978,8 @@
         };
     }
     let st = null;
-    function On() {
-        return st || (st = Ln()), st;
+    function In() {
+        return st || (st = On()), st;
     }
     const G = [
         "varying vec3 vHeroWorldPos;"
@@ -3002,7 +3005,7 @@
         "	if (distAct < 0.0001) return false;",
         "	vec3 axis = toActor / distAct;",
         "	float t = dot(P - uHeroCamPos, axis);",
-        `	if (t <= 0.0 || t >= distAct - ${Pe.ACTOR_MARGIN.toFixed(3)}) return false;`,
+        `	if (t <= 0.0 || t >= distAct - ${Ue.ACTOR_MARGIN.toFixed(3)}) return false;`,
         "	float radial = length((P - uHeroCamPos) - axis * t);",
         "	float coneR = uHeroRadius * mix(1.0, uHeroConeScale, 1.0 - t / distAct);",
         "	if (radial > coneR + uHeroFeather) return false;",
@@ -3014,10 +3017,10 @@
         "if (uHeroEnabled > 0.5 && heroOccluded(vHeroWorldPos)) discard;"
     ];
     function Y(o, e) {
-        const t = e ?? On();
+        const t = e ?? In();
         o.uniforms.uHeroEnabled = t.enabled, o.uniforms.uHeroActorPos = t.actorPos, o.uniforms.uHeroCamPos = t.camPos, o.uniforms.uHeroRadius = t.radius, o.uniforms.uHeroConeScale = t.coneScale, o.uniforms.uHeroFeather = t.feather, o.uniforms.uHeroCutY = t.cutY, o.uniforms.uHeroCutSign = t.cutSign;
     }
-    function ki(o, e) {
+    function Di(o, e) {
         o.onBeforeCompile = (t)=>{
             Y(t, e), t.vertexShader = t.vertexShader.replace("#include <common>", [
                 "#include <common>",
@@ -3035,7 +3038,7 @@
 `));
         };
     }
-    function In(o, e, t, i, n) {
+    function Nn(o, e, t, i, n) {
         o.onBeforeCompile = (s)=>{
             V(s, e), ie(s, t), Y(s, i), s.vertexShader = s.vertexShader.replace("#include <common>", [
                 "#include <common>",
@@ -3051,23 +3054,23 @@
             ].join(`
 `)), s.fragmentShader = s.fragmentShader.replace("#include <common>", [
                 "#include <common>",
-                ...N(n),
+                ...z(n),
                 ...ee,
                 ...q
             ].join(`
 `)), s.fragmentShader = s.fragmentShader.replace("#include <clipping_planes_fragment>", X.join(`
 `)), s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", `#include <color_fragment>
-diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#include <dithering_fragment>", te.join(`
+diffuseColor.rgb *= ${w};`), s.fragmentShader = s.fragmentShader.replace("#include <dithering_fragment>", te.join(`
 `));
         };
     }
     const zn = (o)=>{
-        const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = new R({
+        const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = new L({
             roughness: ge.ROUGHNESS,
             metalness: ge.METALNESS,
             vertexColors: !0
         });
-        return In(s, t, e, i, n), {
+        return Nn(s, t, e, i, n), {
             material: s,
             castShadow: !0,
             receiveShadow: !0
@@ -3077,26 +3080,26 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         occlusionGroup: "solid",
         shaderVersion: 4,
         factory: zn
-    }, Nn = 1, ti = 5, ii = 1.6, kn = 5.5, Dn = .07, Hn = 14, ni = [
+    }, Dn = 1, ti = 5, ii = 1.6, kn = 5.5, Hn = .07, Pn = 14, ni = [
         .01,
         -.006
-    ], Un = .52, Pn = .78, Wn = [
+    ], Un = .52, Wn = .78, Bn = [
         .035,
         .03,
         .028
-    ], Bn = [
+    ], Vn = [
         .13,
         .12,
         .115
-    ], Vn = [
+    ], Gn = [
         .9,
         .14,
         .01
-    ], Gn = [
+    ], $n = [
         2.2,
         .85,
         .16
-    ], $n = .02, si = .45, qn = 1, Xn = 0, Yn = [
+    ], qn = .02, si = .45, Xn = 1, Yn = 0, Zn = [
         "float embersHash(vec2 p) {",
         "	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);",
         "}",
@@ -3124,7 +3127,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         "			d1 = min(d1, d);",
         "		}",
         "	}",
-        `	return 1.0 - smoothstep(0.0, ${Dn.toFixed(3)}, d2 - d1);`,
+        `	return 1.0 - smoothstep(0.0, ${Hn.toFixed(3)}, d2 - d1);`,
         "}",
         "float embersRidge(vec2 p) {",
         "	float n = embersNoise(p);",
@@ -3135,71 +3138,71 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
     function He(o) {
         return `vec3(${o[0].toFixed(3)}, ${o[1].toFixed(3)}, ${o[2].toFixed(3)})`;
     }
-    function Zn() {
+    function Jn() {
         return [
             ...W,
             "varying vec3 vEmbersWorldPosition;"
         ];
     }
-    function Jn() {
+    function Kn() {
         return [
             "vEmbersWorldPosition = (modelMatrix * vec4(transformed, 1.0)).xyz;",
             ...B
         ];
     }
-    function Kn(o) {
+    function Qn(o) {
         return [
-            ...N(o),
+            ...z(o),
             "varying vec3 vEmbersWorldPosition;",
             "uniform float uEmbersTime;",
-            `const vec3 E_SOOT = ${He(Wn)};`,
-            `const vec3 E_ASH = ${He(Bn)};`,
-            `const vec3 E_GLOW_EDGE = ${He(Vn)};`,
-            `const vec3 E_GLOW_CORE = ${He(Gn)};`,
+            `const vec3 E_SOOT = ${He(Bn)};`,
+            `const vec3 E_ASH = ${He(Vn)};`,
+            `const vec3 E_GLOW_EDGE = ${He(Gn)};`,
+            `const vec3 E_GLOW_CORE = ${He($n)};`,
             "vec3 eEmberGlow = vec3(0.0);",
-            Yn
+            Zn
         ];
     }
-    function Qn(o) {
+    function jn(o) {
         const e = [
             "vec2 eXz = vEmbersWorldPosition.xz;",
             `float eChar = embersNoise(eXz / ${ti.toFixed(3)}) * 0.7 + embersNoise(eXz / ${(ti * .31).toFixed(3)}) * 0.3;`,
             "vec3 eColor = mix(E_SOOT, E_ASH, smoothstep(0.55, 0.9, eChar));",
-            `vec2 eHeatUv = eXz / ${Hn.toFixed(3)} + uEmbersTime * vec2(${ni[0].toFixed(4)}, ${ni[1].toFixed(4)});`,
-            `float eHeat = smoothstep(${Un.toFixed(3)}, ${Pn.toFixed(3)}, embersNoise(eHeatUv) * 0.7 + embersNoise(eHeatUv * 2.3 + 3.1) * 0.3);`
+            `vec2 eHeatUv = eXz / ${Pn.toFixed(3)} + uEmbersTime * vec2(${ni[0].toFixed(4)}, ${ni[1].toFixed(4)});`,
+            `float eHeat = smoothstep(${Un.toFixed(3)}, ${Wn.toFixed(3)}, embersNoise(eHeatUv) * 0.7 + embersNoise(eHeatUv * 2.3 + 3.1) * 0.3);`
         ];
-        return e.push(o ? `float eCrack = embersRidge(eXz / ${ii.toFixed(3)});` : `float eCrack = max(embersCrack(eXz / ${ii.toFixed(3)}), embersCrack(eXz / ${kn.toFixed(3)} + 11.7) * 1.3);`), e.push("float eFlicker = 0.7 + 0.2 * sin(uEmbersTime * 1.3 + eChar * 9.0) + 0.1 * sin(uEmbersTime * 4.7 + eXz.x * 0.8);", "float eAlong = smoothstep(0.25, 0.75, embersNoise(eXz * 0.9 + vec2(uEmbersTime * 0.15, 0.0)));", "float eGlow = clamp(eCrack * eHeat * eFlicker * (0.2 + 0.8 * eAlong), 0.0, 1.5);", "eEmberGlow = mix(E_GLOW_EDGE, E_GLOW_CORE, smoothstep(0.5, 1.2, eGlow)) * eGlow;"), o || e.push(`vec2 eCoalCell = floor(eXz / ${si.toFixed(3)});`, "float eCoalSeed = embersHash(eCoalCell);", `float eCoal = step(1.0 - ${$n.toFixed(3)}, eCoalSeed) * eHeat;`, "eCoal *= 0.5 + 0.5 * sin(uEmbersTime * (2.0 + eCoalSeed * 6.0) + eCoalSeed * 40.0);", `vec2 eCoalLocal = fract(eXz / ${si.toFixed(3)}) - 0.5;`, "eCoal *= 1.0 - smoothstep(0.15, 0.4, length(eCoalLocal));", "eEmberGlow += E_GLOW_CORE * eCoal;"), e.push("eColor += E_GLOW_EDGE * 0.04 * eHeat;", `eColor *= ${E};`, "diffuseColor = vec4(eColor, 1.0);"), e;
+        return e.push(o ? `float eCrack = embersRidge(eXz / ${ii.toFixed(3)});` : `float eCrack = max(embersCrack(eXz / ${ii.toFixed(3)}), embersCrack(eXz / ${kn.toFixed(3)} + 11.7) * 1.3);`), e.push("float eFlicker = 0.7 + 0.2 * sin(uEmbersTime * 1.3 + eChar * 9.0) + 0.1 * sin(uEmbersTime * 4.7 + eXz.x * 0.8);", "float eAlong = smoothstep(0.25, 0.75, embersNoise(eXz * 0.9 + vec2(uEmbersTime * 0.15, 0.0)));", "float eGlow = clamp(eCrack * eHeat * eFlicker * (0.2 + 0.8 * eAlong), 0.0, 1.5);", "eEmberGlow = mix(E_GLOW_EDGE, E_GLOW_CORE, smoothstep(0.5, 1.2, eGlow)) * eGlow;"), o || e.push(`vec2 eCoalCell = floor(eXz / ${si.toFixed(3)});`, "float eCoalSeed = embersHash(eCoalCell);", `float eCoal = step(1.0 - ${qn.toFixed(3)}, eCoalSeed) * eHeat;`, "eCoal *= 0.5 + 0.5 * sin(uEmbersTime * (2.0 + eCoalSeed * 6.0) + eCoalSeed * 40.0);", `vec2 eCoalLocal = fract(eXz / ${si.toFixed(3)}) - 0.5;`, "eCoal *= 1.0 - smoothstep(0.15, 0.4, length(eCoalLocal));", "eEmberGlow += E_GLOW_CORE * eCoal;"), e.push("eColor += E_GLOW_EDGE * 0.04 * eHeat;", `eColor *= ${w};`, "diffuseColor = vec4(eColor, 1.0);"), e;
     }
-    const jn = [
+    const es = [
         "totalEmissiveRadiance = eEmberGlow;"
-    ], es = (o)=>{
+    ], ts = (o)=>{
         const { voxelAo: e, performanceMode: t = !1 } = o, i = {
             value: 0
-        }, n = new R({
-            roughness: qn,
-            metalness: Xn,
+        }, n = new L({
+            roughness: Xn,
+            metalness: Yn,
             vertexColors: !1
         });
         n.onBeforeCompile = (a)=>{
             V(a, e), a.uniforms.uEmbersTime = i, a.vertexShader = a.vertexShader.replace("#include <common>", [
                 "#include <common>",
-                ...Zn()
+                ...Jn()
             ].join(`
 `)), a.vertexShader = a.vertexShader.replace("#include <begin_vertex>", [
                 "#include <begin_vertex>",
-                ...Jn()
+                ...Kn()
             ].join(`
 `)), a.fragmentShader = a.fragmentShader.replace("#include <common>", [
                 "#include <common>",
-                ...Kn(t)
+                ...Qn(t)
             ].join(`
-`)), a.fragmentShader = a.fragmentShader.replace("#include <color_fragment>", Qn(t).join(`
-`)), a.fragmentShader = a.fragmentShader.replace("#include <emissivemap_fragment>", jn.join(`
+`)), a.fragmentShader = a.fragmentShader.replace("#include <color_fragment>", jn(t).join(`
+`)), a.fragmentShader = a.fragmentShader.replace("#include <emissivemap_fragment>", es.join(`
 `));
         };
         const s = [
             "surroundings-embers",
-            `v${Nn}`,
+            `v${Dn}`,
             "nh",
             t ? "perf" : "full"
         ].join("-");
@@ -3211,13 +3214,13 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             castShadow: !1,
             receiveShadow: !0
         };
-    }, ts = ()=>({
-            material: new R({
+    }, is = ()=>({
+            material: new L({
                 visible: !1
             }),
             castShadow: !1,
             receiveShadow: !1
-        }), is = {
+        }), ns = {
         bucketKey: "fire_253",
         occlusionGroup: "fire_253",
         shaderVersion: 1,
@@ -3226,24 +3229,24 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         },
         passable: !0,
         lightEmission: "#ff7a26",
-        factory: ts,
-        surroundingsFactory: es,
+        factory: is,
+        surroundingsFactory: ts,
         special: {
             paletteIndex: 253,
             label: "Fire",
             swatchColor: "#ff7a1a",
             category: "miscellaneous"
         }
-    }, ns = "/materials/flesh_250/flesh_noise_64x64.png", ss = "#cc2244", rs = .45, os = .7, as = 0, ls = .4, ri = .5, hs = .25, cs = 1.2;
+    }, ss = "/materials/flesh_250/flesh_noise_64x64.png", rs = "#cc2244", os = .45, as = .7, ls = 0, hs = .4, ri = .5, cs = .25, us = 1.2;
     let rt = null;
-    function us() {
+    function ds() {
         if (!rt) {
-            const o = new pe().load(ns);
+            const o = new pe().load(ss);
             o.colorSpace = Ct, o.wrapS = 1e3, o.wrapT = 1e3, o.magFilter = 1006, o.minFilter = 1006, o.generateMipmaps = !1, rt = o;
         }
         return rt;
     }
-    const ds = [
+    const fs = [
         "mat2 fleshRM2D(float a) {",
         "    return mat2(cos(a), sin(a), -sin(a), cos(a));",
         "}",
@@ -3263,7 +3266,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         "        if (i >= iters) break;",
         "        u = matrix * u;",
         "        n = matrix * n;",
-        `        q = u * frequency + t * ${ls.toFixed(4)}`,
+        `        q = u * frequency + t * ${hs.toFixed(4)}`,
         `          + fleshAperiodicSin(t * ${ri.toFixed(4)} - centeredDot * 1.2) * 0.4 * ${ri.toFixed(4)}`,
         "          + i + n;",
         "        result += dot(cos(q) / frequency, vec2(2.0, 2.0));",
@@ -3283,20 +3286,20 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         "}"
     ].join(`
 `);
-    function fs() {
+    function ms() {
         return [
             ...W,
             "uniform float uFleshTime;"
         ];
     }
-    function ms() {
+    function ps() {
         return [
             ...B
         ];
     }
-    function ps(o) {
+    function gs(o) {
         return [
-            ...N(o),
+            ...z(o),
             "uniform float uFleshTime;",
             "uniform sampler2D uFleshNoise;",
             "vec2 getFleshUv(vec3 worldPos, vec3 worldNormal) {",
@@ -3305,19 +3308,19 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "    if (n.x >= n.z) return worldPos.zy;",
             "    return worldPos.xy;",
             "}",
-            ds
+            fs
         ];
     }
-    function gs(o) {
+    function xs(o) {
         return [
             "#include <color_fragment>",
-            `vec2 fleshUvWorld = getFleshUv(vVoxelAoWorldPosition, vVoxelAoWorldNormal) * ${rs.toFixed(4)};`,
+            `vec2 fleshUvWorld = getFleshUv(vVoxelAoWorldPosition, vVoxelAoWorldNormal) * ${os.toFixed(4)};`,
             `float fleshOriginalNoise = fleshFBM(fleshUvWorld, uFleshTime, ${o ? "false" : "true"});`,
             "float fleshNoise = clamp(fleshOriginalNoise, 0.0, 1.0);",
-            `float fleshFluidNoiseAngle = fleshOriginalNoise * 13.05 + uFleshTime * ${hs.toFixed(4)};`,
+            `float fleshFluidNoiseAngle = fleshOriginalNoise * 13.05 + uFleshTime * ${cs.toFixed(4)};`,
             "vec2 fleshFluidOffset = vec2(",
             "    cos(fleshFluidNoiseAngle) + fleshOriginalNoise * 14.0,",
-            `    sin(fleshFluidNoiseAngle) + uFleshTime * ${cs.toFixed(4)}`,
+            `    sin(fleshFluidNoiseAngle) + uFleshTime * ${us.toFixed(4)}`,
             ") / 681.72;",
             "float fleshFluidSample = texture2D(uFleshNoise, fleshUvWorld * 0.12 + fleshFluidOffset).x;",
             "float fleshFluidNoise = pow(fleshFluidSample, 5.5 * 0.5) * 0.27;",
@@ -3329,11 +3332,11 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "float fleshBrightness = fleshDiffuse(fleshNormalVec, fleshLightDir);",
             "fleshNoise += fleshBrightness;",
             "vec3 fleshBaseColor = vec3(fleshNoise * 1.0, 0.0, fleshNoise * 0.2);",
-            `fleshBaseColor *= ${E};`,
+            `fleshBaseColor *= ${w};`,
             "diffuseColor = vec4(clamp(fleshBaseColor, 0.0, 1.0), 1.0);"
         ];
     }
-    const xs = [
+    const vs = [
         "gl_FragColor.rgb += vec3(1.0, 0.35, 0.2) * fleshBrightness;",
         "float fleshSpecVal = fleshSpecular(fleshNormalVec, fleshLightDir, fleshPos3);",
         "float fleshSpecBase = 1.0 - clamp(dot(normalize(vec3(0.9, 0.1, 1.0) - fleshPos3), reflect(-fleshLightDir, fleshNormalVec)), 0.0, 1.0);",
@@ -3348,49 +3351,49 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         "gl_FragColor.rgb += vec3(1.0, 0.05, 0.2) * 0.02;"
     ].join(`
 `);
-    function vs() {
-        return xs + `
+    function ys() {
+        return vs + `
 ` + te.join(`
 `);
     }
-    function ys(o, e, t, i, n, s, r) {
+    function _s(o, e, t, i, n, s, r) {
         o.onBeforeCompile = (a)=>{
             V(a, i), a.uniforms.uFleshTime = t, a.uniforms.uFleshNoise = {
                 value: e
             }, ie(a, n), Y(a, s), a.vertexShader = a.vertexShader.replace("#include <common>", [
                 "#include <common>",
-                ...fs(),
+                ...ms(),
                 ...Q,
                 ...G
             ].join(`
 `)), a.vertexShader = a.vertexShader.replace("#include <begin_vertex>", [
                 "#include <begin_vertex>",
-                ...ms(),
+                ...ps(),
                 ...j,
                 ...$
             ].join(`
 `)), a.fragmentShader = a.fragmentShader.replace("#include <common>", [
                 "#include <common>",
-                ...ps(r),
+                ...gs(r),
                 ...ee,
                 ...q
             ].join(`
 `)), a.fragmentShader = a.fragmentShader.replace("#include <clipping_planes_fragment>", X.join(`
-`)), a.fragmentShader = a.fragmentShader.replace("#include <color_fragment>", gs(r).join(`
-`)), a.fragmentShader = a.fragmentShader.replace("#include <dithering_fragment>", vs());
+`)), a.fragmentShader = a.fragmentShader.replace("#include <color_fragment>", xs(r).join(`
+`)), a.fragmentShader = a.fragmentShader.replace("#include <dithering_fragment>", ys());
         };
     }
-    const _s = (o)=>{
-        const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = us(), r = {
+    const Ss = (o)=>{
+        const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = ds(), r = {
             value: 0
-        }, a = new R({
-            roughness: os,
-            metalness: as,
+        }, a = new L({
+            roughness: as,
+            metalness: ls,
             vertexColors: !1,
             transparent: !1,
             depthWrite: !0
         });
-        return ys(a, s, r, t, e, i, n), {
+        return _s(a, s, r, t, e, i, n), {
             material: a,
             onAnimationFrame: (l)=>{
                 r.value = l * .001;
@@ -3399,23 +3402,23 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             receiveShadow: !0,
             renderOrder: 0
         };
-    }, Ss = {
+    }, Ms = {
         bucketKey: "flesh_250",
         occlusionGroup: "flesh_250",
         shaderVersion: 6,
         geometry: {
             vertexColors: !1
         },
-        factory: _s,
+        factory: Ss,
         special: {
             paletteIndex: 250,
             label: "Flesh",
-            swatchColor: ss
+            swatchColor: rs
         }
-    }, Ms = 2, Di = 16, oi = [
+    }, bs = 2, ki = 16, oi = [
         .02,
         .009
-    ], ws = .7, Hi = .6, Rt = .34, Lt = .88, ot = [
+    ], Fs = .7, Hi = .6, Lt = .34, Rt = .88, ot = [
         .97,
         .97,
         1
@@ -3423,8 +3426,8 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         .58,
         .63,
         .76
-    ], Fs = .8, bs = .72, Es = .3, As = .52, Ui = 1.25, Cs = 1.6, ai = .06, Ts = 1, Rs = 0, Ls = 5, Os = 3, Is = 3;
-    function Pi(o) {
+    ], Es = .8, ws = .72, As = .3, Cs = .52, Pi = 1.25, Ts = 1.6, ai = .06, Ls = 1, Rs = 0, Os = 5, Is = 3, Ns = 3;
+    function Ui(o) {
         return [
             "float cloudHash(vec2 p) {",
             "	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);",
@@ -3448,7 +3451,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "	vec2 q = p + drift;",
             `	for (int i = 0; i < ${o}; i++) {`,
             "		v += amp * cloudBillow(q);",
-            `		q = q * 2.03 + vec2(17.3, 9.1) + drift * ${ws.toFixed(3)};`,
+            `		q = q * 2.03 + vec2(17.3, 9.1) + drift * ${Fs.toFixed(3)};`,
             "		amp *= 0.5;",
             "	}",
             "	return v;",
@@ -3458,7 +3461,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
     }
     function Ot(o, e) {
         return [
-            `vec2 ${e}Uv = ${o}.xz / ${Di.toFixed(3)};`,
+            `vec2 ${e}Uv = ${o}.xz / ${ki.toFixed(3)};`,
             `vec2 ${e}Drift = vec2(uCloudTime * ${oi[0].toFixed(4)}, uCloudTime * ${oi[1].toFixed(4)});`
         ];
     }
@@ -3469,10 +3472,10 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "varying vec3 vCloudWorldPosition;",
             "varying vec3 vCloudWorldNormal;",
             "uniform float uCloudTime;",
-            Pi(Is)
+            Ui(Ns)
         ];
     }
-    function Ns() {
+    function Ds() {
         return [
             "vCloudWorldNormal = normalize(mat3(modelMatrix) * normal);",
             "vec3 cloudWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;",
@@ -3480,37 +3483,37 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "float cvWarp = cloudFbm(cvUv * 0.5, cvDrift * 0.6);",
             `vec2 cvUvW = cvUv + vec2(cvWarp, -cvWarp) * ${Hi.toFixed(3)};`,
             "float cvDensity = cloudFbm(cvUvW, cvDrift);",
-            `float cvPuff = smoothstep(${Rt.toFixed(3)}, ${Lt.toFixed(3)}, cvDensity);`,
-            `transformed.y += cvPuff * ${Ui.toFixed(3)} * surfaceDeformStrength;`,
+            `float cvPuff = smoothstep(${Lt.toFixed(3)}, ${Rt.toFixed(3)}, cvDensity);`,
+            `transformed.y += cvPuff * ${Pi.toFixed(3)} * surfaceDeformStrength;`,
             "vCloudWorldPosition = (modelMatrix * vec4(transformed, 1.0)).xyz;",
             ...B
         ];
     }
     function ks(o) {
-        const e = o ? Os : Ls;
+        const e = o ? Is : Os;
         return [
-            ...N(o),
+            ...z(o),
             "varying vec3 vCloudWorldPosition;",
             "varying vec3 vCloudWorldNormal;",
             "uniform float uCloudTime;",
             `const vec3 C_TOP = vec3(${ot[0].toFixed(3)}, ${ot[1].toFixed(3)}, ${ot[2].toFixed(3)});`,
             `const vec3 C_SHADOW = vec3(${at[0].toFixed(3)}, ${at[1].toFixed(3)}, ${at[2].toFixed(3)});`,
             "vec2 cCloudGrad = vec2(0.0);",
-            Pi(e)
+            Ui(e)
         ];
     }
-    function Ds(o) {
-        const e = Rt.toFixed(3), t = Lt.toFixed(3), i = `float cAlpha = mix(${bs.toFixed(3)}, ${Fs.toFixed(3)}, smoothstep(${Es.toFixed(3)}, ${As.toFixed(3)}, cDensity));`;
+    function Hs(o) {
+        const e = Lt.toFixed(3), t = Rt.toFixed(3), i = `float cAlpha = mix(${ws.toFixed(3)}, ${Es.toFixed(3)}, smoothstep(${As.toFixed(3)}, ${Cs.toFixed(3)}, cDensity));`;
         if (o) return [
             ...Ot("vCloudWorldPosition", "c"),
             "float cDensity = cloudFbm(cUv, cDrift);",
             `float cTops = smoothstep(${e}, ${t}, cDensity);`,
             "vec3 cColor = mix(C_SHADOW, C_TOP, cTops);",
-            `cColor *= ${E};`,
+            `cColor *= ${w};`,
             i,
             "diffuseColor = vec4(cColor, cAlpha);"
         ];
-        const n = ai.toFixed(4), s = (Ui * Cs / (ai * Di)).toFixed(4), r = (6 / (Lt - Rt)).toFixed(4);
+        const n = ai.toFixed(4), s = (Pi * Ts / (ai * ki)).toFixed(4), r = (6 / (Rt - Lt)).toFixed(4);
         return [
             ...Ot("vCloudWorldPosition", "c"),
             "float cWarp = cloudFbm(cUv * 0.5, cDrift * 0.6);",
@@ -3523,12 +3526,12 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             `float cSlopeGain = ${r} * cT * (1.0 - cT);`,
             `cCloudGrad = vec2(cDx - cDensity, cDz - cDensity) * (${s} * cSlopeGain);`,
             "vec3 cColor = mix(C_SHADOW, C_TOP, cTops);",
-            `cColor *= ${E};`,
+            `cColor *= ${w};`,
             i,
             "diffuseColor = vec4(cColor, cAlpha);"
         ];
     }
-    const Hs = [
+    const Ps = [
         "#include <normal_fragment_begin>",
         "if (vCloudWorldNormal.y > 0.5) {",
         "	vec3 cWorldN = normalize(vec3(-cCloudGrad.x, 1.0, -cCloudGrad.y));",
@@ -3537,8 +3540,8 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
     ], Us = (o)=>{
         const { voxelAo: e, performanceMode: t = !1 } = o, i = {
             value: 0
-        }, n = new R({
-            roughness: Ts,
+        }, n = new L({
+            roughness: Ls,
             metalness: Rs,
             vertexColors: !1,
             transparent: !0,
@@ -3551,19 +3554,19 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             ].join(`
 `)), a.vertexShader = a.vertexShader.replace("#include <begin_vertex>", [
                 "#include <begin_vertex>",
-                ...Ns()
+                ...Ds()
             ].join(`
 `)), a.fragmentShader = a.fragmentShader.replace("#include <common>", [
                 "#include <common>",
                 ...ks(t)
             ].join(`
-`)), a.fragmentShader = a.fragmentShader.replace("#include <color_fragment>", Ds(t).join(`
-`)), t || (a.fragmentShader = a.fragmentShader.replace("#include <normal_fragment_begin>", Hs.join(`
+`)), a.fragmentShader = a.fragmentShader.replace("#include <color_fragment>", Hs(t).join(`
+`)), t || (a.fragmentShader = a.fragmentShader.replace("#include <normal_fragment_begin>", Ps.join(`
 `)));
         };
         const s = [
             "surroundings-clouds",
-            `v${Ms}`,
+            `v${bs}`,
             "nh",
             t ? "perf" : "full"
         ].join("-");
@@ -3576,7 +3579,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             receiveShadow: !0,
             renderOrder: 1
         };
-    }, Ps = "#cfd4dc", Ws = {
+    }, Ws = "#cfd4dc", Bs = {
         bucketKey: "fog_251",
         occlusionGroup: "fog_251",
         shaderVersion: 1,
@@ -3586,25 +3589,25 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         special: {
             paletteIndex: 251,
             label: "Fog",
-            swatchColor: Ps
+            swatchColor: Ws
         }
-    }, Bs = "#a8d8f0", Vs = "#cce8ff", Gs = .05, $s = 0, qs = .22, Xs = (o)=>{
-        const { heroOcclusion: e } = o, t = new R({
-            color: Vs,
-            roughness: Gs,
-            metalness: $s,
+    }, Vs = "#a8d8f0", Gs = "#cce8ff", $s = .05, qs = 0, Xs = .22, Ys = (o)=>{
+        const { heroOcclusion: e } = o, t = new L({
+            color: Gs,
+            roughness: $s,
+            metalness: qs,
             vertexColors: !1,
             transparent: !0,
-            opacity: qs,
+            opacity: Xs,
             depthWrite: !1
         });
-        return ki(t, e), {
+        return Di(t, e), {
             material: t,
             castShadow: !1,
             receiveShadow: !0,
             renderOrder: 2
         };
-    }, Ys = {
+    }, Zs = {
         bucketKey: "glass_246",
         occlusionGroup: "glass_246",
         shaderVersion: 3,
@@ -3612,11 +3615,11 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             vertexColors: !1
         },
         seeThrough: !0,
-        factory: Xs,
+        factory: Ys,
         special: {
             paletteIndex: 246,
             label: "Glass",
-            swatchColor: Bs,
+            swatchColor: Vs,
             category: "buildings"
         }
     }, Wi = "#CFB53B", lt = .6, ht = [
@@ -3627,7 +3630,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         .6,
         .32,
         .04
-    ], Zs = .5, Js = 0, Ks = "#aa4400", Qs = .25, js = [
+    ], Js = .5, Ks = 0, Qs = "#aa4400", js = .25, er = [
         "mat2 goldRot(float a) { return mat2(sin(a), cos(a), -cos(a), sin(a)); }",
         "float goldNoise(in vec2 x) { return smoothstep(0.,1.,sin(1.5*x.x)*sin(1.5*x.y)); }",
         "float goldFbm(vec2 p) {",
@@ -3662,25 +3665,25 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         "}"
     ].join(`
 `);
-    function er() {
+    function tr() {
         return [
             ...W
         ];
     }
-    function tr() {
+    function ir() {
         return [
             ...B
         ];
     }
-    function ir(o) {
+    function nr(o) {
         return [
-            ...N(o),
-            js,
+            ...z(o),
+            er,
             `const vec3 G_COL1 = vec3(${ht[0].toFixed(3)}, ${ht[1].toFixed(3)}, ${ht[2].toFixed(3)});`,
             `const vec3 G_COL2 = vec3(${ct[0].toFixed(3)}, ${ct[1].toFixed(3)}, ${ct[2].toFixed(3)});`
         ];
     }
-    function nr(o) {
+    function sr(o) {
         const e = [
             "vec3 gNrm = normalize(vVoxelAoWorldNormal);",
             "bool gIsBottom = gNrm.y < -0.5;",
@@ -3701,62 +3704,62 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "	gC += G_COL2 * pow(smoothstep(0., 0.8, dot(gQ, gR)*0.6), 3.) * 1.5;",
             "	gC *= pow(dot(gQ, gR) + 0.3, 3.);",
             "	gC *= gF * 1.5;",
-            `	gC *= ${E};`,
+            `	gC *= ${w};`,
             "	diffuseColor = vec4(gC, 1.0);"
         ];
         return [
             ...e,
             "if (gIsBottom) {",
-            `	diffuseColor = vec4(G_COL2 * 0.3 * ${E}, 1.0);`,
+            `	diffuseColor = vec4(G_COL2 * 0.3 * ${w}, 1.0);`,
             "} else {",
             ...i,
             "}"
         ];
     }
-    function sr(o, e, t, i, n) {
+    function rr(o, e, t, i, n) {
         o.onBeforeCompile = (s)=>{
             V(s, e), ie(s, t), Y(s, i), s.vertexShader = s.vertexShader.replace("#include <common>", [
                 "#include <common>",
-                ...er(),
+                ...tr(),
                 ...Q,
                 ...G
             ].join(`
 `)), s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", [
                 "#include <begin_vertex>",
-                ...tr(),
+                ...ir(),
                 ...j,
                 ...$
             ].join(`
 `)), s.fragmentShader = s.fragmentShader.replace("#include <common>", [
                 "#include <common>",
-                ...ir(n),
+                ...nr(n),
                 ...ee,
                 ...q
             ].join(`
-`)), s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", nr(n).join(`
+`)), s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", sr(n).join(`
 `)), s.fragmentShader = s.fragmentShader.replace("#include <clipping_planes_fragment>", X.join(`
 `)), s.fragmentShader = s.fragmentShader.replace("#include <dithering_fragment>", te.join(`
 `));
         };
     }
-    const rr = (o)=>{
-        const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = new R({
+    const or = (o)=>{
+        const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = new L({
             color: Wi,
-            emissive: new le(Ks),
-            emissiveIntensity: Qs,
-            roughness: Zs,
-            metalness: Js,
+            emissive: new le(Qs),
+            emissiveIntensity: js,
+            roughness: Js,
+            metalness: Ks,
             vertexColors: !1,
             transparent: !1,
             depthWrite: !0
         });
-        return sr(s, t, e, i, n), {
+        return rr(s, t, e, i, n), {
             material: s,
             castShadow: !0,
             receiveShadow: !0,
             renderOrder: 0
         };
-    }, or = {
+    }, ar = {
         bucketKey: "gold_247",
         occlusionGroup: "solid",
         shaderVersion: 5,
@@ -3765,62 +3768,62 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             preserveVoxelFaces: !1,
             deformSurface: !1
         },
-        factory: rr,
+        factory: or,
         special: {
             paletteIndex: 247,
             label: "Gold",
             swatchColor: Wi,
             category: "metals"
         }
-    }, li = "/materials/grass_242/grass_02_base_1k.png", ar = "/materials/grass_242/grass_02_normal_gl_1k.png", lr = "/materials/grass_242/grass_02_roughness_1k.png", hr = "/materials/grass_242/grass_02_amibent_occlusion_1k.png", cr = "#4f8f37", Dt = .75, ur = 1.45, dr = .45, hi = .86, It = 1, fr = 8, mr = 1;
+    }, li = "/materials/grass_242/grass_02_base_1k.png", lr = "/materials/grass_242/grass_02_normal_gl_1k.png", hr = "/materials/grass_242/grass_02_roughness_1k.png", cr = "/materials/grass_242/grass_02_amibent_occlusion_1k.png", ur = "#4f8f37", kt = .75, dr = 1.45, fr = .45, hi = .86, It = 1, mr = 8, pr = 1;
     let ut = null, dt = null, ft = null, mt = null, pt = null;
-    function be(o, e = !1) {
-        return o.wrapS = 1e3, o.wrapT = 1e3, o.magFilter = 1006, o.minFilter = e ? 1006 : 1008, o.anisotropy = e ? mr : fr, o.generateMipmaps = !e, o;
+    function Ee(o, e = !1) {
+        return o.wrapS = 1e3, o.wrapT = 1e3, o.magFilter = 1006, o.minFilter = e ? 1006 : 1008, o.anisotropy = e ? pr : mr, o.generateMipmaps = !e, o;
     }
-    function pr(o) {
+    function gr(o) {
         if (o) {
             if (!dt) {
-                const t = be(new pe().load(li), !0);
+                const t = Ee(new pe().load(li), !0);
                 t.colorSpace = I, dt = t;
             }
             return dt;
         }
         if (ut) return ut;
-        const e = be(new pe().load(li), !1);
+        const e = Ee(new pe().load(li), !1);
         return e.colorSpace = I, ut = e, e;
     }
-    function gr() {
+    function xr() {
         if (ft) return ft;
-        const o = be(new pe().load(ar), !1);
+        const o = Ee(new pe().load(lr), !1);
         return ft = o, o;
     }
-    function xr() {
+    function vr() {
         if (mt) return mt;
-        const o = be(new pe().load(lr), !1);
+        const o = Ee(new pe().load(hr), !1);
         return mt = o, o;
     }
-    function vr() {
+    function yr() {
         if (pt) return pt;
-        const o = be(new pe().load(hr), !1);
+        const o = Ee(new pe().load(cr), !1);
         return pt = o, o;
     }
-    function yr() {
+    function _r() {
         return [
             ...W
         ];
     }
-    function _r() {
+    function Sr() {
         return [
             ...B
         ];
     }
-    function Sr(o) {
+    function Mr(o) {
         const e = [
-            ...N(!1),
+            ...z(!1),
             "uniform sampler2D grassMap;"
         ];
         return o ? [
-            ...N(!0),
+            ...z(!0),
             "uniform sampler2D grassMap;",
             "vec2 getGrassUv(vec3 worldPosition, vec3 worldNormal) {",
             "	vec3 n = abs(normalize(worldNormal));",
@@ -3854,34 +3857,34 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "}"
         ];
     }
-    function Mr(o) {
+    function br(o) {
         const e = [
             "#include <color_fragment>",
-            `vec2 grassUv = getGrassUv(vVoxelAoWorldPosition, vVoxelAoWorldNormal) * ${Dt.toFixed(2)};`,
+            `vec2 grassUv = getGrassUv(vVoxelAoWorldPosition, vVoxelAoWorldNormal) * ${kt.toFixed(2)};`,
             "vec4 grassTexel = texture2D(grassMap, grassUv);",
             "diffuseColor.rgb *= grassTexel.rgb;",
             "diffuseColor.a *= grassTexel.a;",
-            `diffuseColor.rgb *= ${E};`
+            `diffuseColor.rgb *= ${w};`
         ];
-        return o || e.splice(3, 0, "float grassMicroAo = mix(1.0, texture2D(grassAoMap, grassUv).r, " + dr.toFixed(2) + ");", "diffuseColor.rgb *= grassMicroAo;"), e;
+        return o || e.splice(3, 0, "float grassMicroAo = mix(1.0, texture2D(grassAoMap, grassUv).r, " + fr.toFixed(2) + ");", "diffuseColor.rgb *= grassMicroAo;"), e;
     }
-    function wr() {
+    function Fr() {
         return [
             "#include <roughnessmap_fragment>",
-            `vec2 grassRoughnessUv = getGrassUv(vVoxelAoWorldPosition, vVoxelAoWorldNormal) * ${Dt.toFixed(2)};`,
+            `vec2 grassRoughnessUv = getGrassUv(vVoxelAoWorldPosition, vVoxelAoWorldNormal) * ${kt.toFixed(2)};`,
             "float grassRoughnessSample = texture2D(grassRoughnessMap, grassRoughnessUv).g;",
             `roughnessFactor = clamp(mix(${hi.toFixed(2)}, ${It.toFixed(2)}, grassRoughnessSample), ${hi.toFixed(2)}, ${It.toFixed(2)});`
         ];
     }
-    function Fr() {
+    function Er() {
         return [
-            `vec2 grassNormalUv = getGrassUv(vVoxelAoWorldPosition, vVoxelAoWorldNormal) * ${Dt.toFixed(2)};`,
+            `vec2 grassNormalUv = getGrassUv(vVoxelAoWorldPosition, vVoxelAoWorldNormal) * ${kt.toFixed(2)};`,
             "vec3 grassMapNormal = texture2D(grassNormalMap, grassNormalUv).xyz * 2.0 - 1.0;",
-            `grassMapNormal.xy *= ${ur.toFixed(2)};`,
+            `grassMapNormal.xy *= ${dr.toFixed(2)};`,
             "normal = normalize(grassGetTangentFrame(-vViewPosition, normal, grassNormalUv) * normalize(grassMapNormal));"
         ];
     }
-    function br(o, e, t, i, n, s, r, a, h) {
+    function wr(o, e, t, i, n, s, r, a, h) {
         o.onBeforeCompile = (l)=>{
             V(l, s), l.uniforms.grassMap = {
                 value: e
@@ -3893,53 +3896,53 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
                 value: n
             }), ie(l, r), Y(l, a), l.vertexShader = l.vertexShader.replace("#include <common>", [
                 "#include <common>",
-                ...yr(),
+                ..._r(),
                 ...Q,
                 ...G
             ].join(`
 `)), l.vertexShader = l.vertexShader.replace("#include <begin_vertex>", [
                 "#include <begin_vertex>",
-                ..._r(),
+                ...Sr(),
                 ...j,
                 ...$
             ].join(`
 `)), l.fragmentShader = l.fragmentShader.replace("#include <common>", [
                 "#include <common>",
-                ...Sr(h),
+                ...Mr(h),
                 ...ee,
                 ...q
             ].join(`
-`)), l.fragmentShader = l.fragmentShader.replace("#include <color_fragment>", Mr(h).join(`
-`)), h || (l.fragmentShader = l.fragmentShader.replace("#include <roughnessmap_fragment>", wr().join(`
-`)), l.fragmentShader = l.fragmentShader.replace("#include <normal_fragment_maps>", Fr().join(`
+`)), l.fragmentShader = l.fragmentShader.replace("#include <color_fragment>", br(h).join(`
+`)), h || (l.fragmentShader = l.fragmentShader.replace("#include <roughnessmap_fragment>", Fr().join(`
+`)), l.fragmentShader = l.fragmentShader.replace("#include <normal_fragment_maps>", Er().join(`
 `))), l.fragmentShader = l.fragmentShader.replace("#include <clipping_planes_fragment>", X.join(`
 `)), l.fragmentShader = l.fragmentShader.replace("#include <dithering_fragment>", te.join(`
 `));
         };
     }
-    const Er = (o)=>{
-        const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = pr(n), r = n ? null : gr(), a = n ? null : xr(), h = n ? null : vr(), l = new R({
+    const Ar = (o)=>{
+        const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = gr(n), r = n ? null : xr(), a = n ? null : vr(), h = n ? null : yr(), l = new L({
             roughness: It,
             metalness: ge.METALNESS,
             vertexColors: !1
         });
-        return br(l, s, r, a, h, t, e, i, n), {
+        return wr(l, s, r, a, h, t, e, i, n), {
             material: l,
             castShadow: !0,
             receiveShadow: !0
         };
-    }, Ar = {
+    }, Cr = {
         bucketKey: "grass_242",
         occlusionGroup: "solid",
         shaderVersion: 6,
         geometry: {
             vertexColors: !1
         },
-        factory: Er,
+        factory: Ar,
         special: {
             paletteIndex: 242,
             label: "Grass",
-            swatchColor: cr,
+            swatchColor: ur,
             category: "nature"
         }
     };
@@ -3951,8 +3954,8 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         };
         return (r)=>r ? n ??= s(!0) : i ??= s(!1);
     }
-    const Cr = "/materials/iron_bars_249/iron_bars_256x256.png", Tr = "#6b6b6b", Rr = 1, Lr = .55, Or = .45, Ir = .5, zr = $e(Cr);
-    function Nr() {
+    const Tr = "/materials/iron_bars_249/iron_bars_256x256.png", Lr = "#6b6b6b", Rr = 1, Or = .55, Ir = .45, Nr = .5, zr = $e(Tr);
+    function Dr() {
         return [
             ...W
         ];
@@ -3962,9 +3965,9 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             ...B
         ];
     }
-    function Dr(o) {
+    function Hr(o) {
         return [
-            ...N(o),
+            ...z(o),
             "uniform sampler2D ironBarsMap;",
             "vec2 getIronBarsUv(vec3 worldPosition, vec3 worldNormal) {",
             "	vec3 n = abs(normalize(worldNormal));",
@@ -3974,14 +3977,14 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "}"
         ];
     }
-    function Hr() {
+    function Pr() {
         return [
             "#include <color_fragment>",
             `vec2 ironBarsUv = getIronBarsUv(vVoxelAoWorldPosition, vVoxelAoWorldNormal) * ${Rr.toFixed(1)};`,
             "vec4 ironBarsTexel = texture2D(ironBarsMap, ironBarsUv);",
             "diffuseColor.rgb *= ironBarsTexel.rgb;",
             "diffuseColor.a *= ironBarsTexel.a;",
-            `diffuseColor.rgb *= ${E};`
+            `diffuseColor.rgb *= ${w};`
         ];
     }
     function Ur(o, e, t, i, n, s) {
@@ -3990,7 +3993,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
                 value: e
             }, ie(r, i), Y(r, n), r.vertexShader = r.vertexShader.replace("#include <common>", [
                 "#include <common>",
-                ...Nr(),
+                ...Dr(),
                 ...Q,
                 ...G
             ].join(`
@@ -4002,22 +4005,22 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             ].join(`
 `)), r.fragmentShader = r.fragmentShader.replace("#include <common>", [
                 "#include <common>",
-                ...Dr(s),
+                ...Hr(s),
                 ...ee,
                 ...q
             ].join(`
-`)), r.fragmentShader = r.fragmentShader.replace("#include <color_fragment>", Hr().join(`
+`)), r.fragmentShader = r.fragmentShader.replace("#include <color_fragment>", Pr().join(`
 `)), r.fragmentShader = r.fragmentShader.replace("#include <clipping_planes_fragment>", X.join(`
 `)), r.fragmentShader = r.fragmentShader.replace("#include <dithering_fragment>", te.join(`
 `));
         };
     }
-    const Pr = (o)=>{
-        const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = zr(n), r = new R({
-            roughness: Lr,
-            metalness: Or,
+    const Wr = (o)=>{
+        const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = zr(n), r = new L({
+            roughness: Or,
+            metalness: Ir,
             vertexColors: !1,
-            alphaTest: Ir
+            alphaTest: Nr
         });
         return Ur(r, s, t, e, i, n), {
             material: r,
@@ -4025,7 +4028,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             receiveShadow: !0,
             renderOrder: 2
         };
-    }, Wr = {
+    }, Br = {
         bucketKey: "ironbars_249",
         occlusionGroup: "ironbars_249",
         shaderVersion: 4,
@@ -4033,14 +4036,14 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             vertexColors: !1
         },
         seeThrough: !0,
-        factory: Pr,
+        factory: Wr,
         special: {
             paletteIndex: 249,
             label: "Iron Bars",
-            swatchColor: Tr,
+            swatchColor: Lr,
             category: "buildings"
         }
-    }, Bi = "#cc3300", Br = 1.6, Vr = .85, gt = [
+    }, Bi = "#cc3300", Vr = 1.6, Gr = .85, gt = [
         .02,
         0,
         0
@@ -4052,7 +4055,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         1,
         .9,
         .25
-    ], ci = .97, ui = .9, Gr = .055, $r = .018, di = 1.8, fi = .35, mi = 1, pi = 1.5, gi = .4, qr = .45, Xr = 0, Yr = "#ff3300", Zr = 3.2, Jr = [
+    ], ci = .97, ui = .9, $r = .055, qr = .018, di = 1.8, fi = .35, mi = 1, pi = 1.5, gi = .4, Xr = .45, Yr = 0, Zr = "#ff3300", Jr = 3.2, Kr = [
         "float lavaVoronoi(vec2 uv) {",
         "	vec2 i = floor(uv);",
         "	vec2 f = fract(uv);",
@@ -4074,15 +4077,15 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         "}"
     ].join(`
 `);
-    function Kr() {
+    function Qr() {
         return [
             "attribute float surfaceDeformStrength;",
             ...W,
             "uniform float uLavaTime;"
         ];
     }
-    function Qr(o) {
-        const e = o ? $r : Gr;
+    function jr(o) {
+        const e = o ? qr : $r;
         return [
             "vec3 lavaWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;",
             `float lavaRippleA = sin(lavaWorld.x * ${di.toFixed(3)} + uLavaTime * ${fi.toFixed(3)});`,
@@ -4092,23 +4095,23 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             ...B
         ];
     }
-    function jr(o) {
+    function eo(o) {
         const e = [
-            ...N(o),
+            ...z(o),
             "uniform float uLavaTime;",
             `const vec3 L_CRUST  = vec3(${gt[0].toFixed(3)}, ${gt[1].toFixed(3)}, ${gt[2].toFixed(3)});`,
             `const vec3 L_MID    = vec3(${xt[0].toFixed(3)}, ${xt[1].toFixed(3)}, ${xt[2].toFixed(3)});`,
             `const vec3 L_BRIGHT = vec3(${vt[0].toFixed(3)}, ${vt[1].toFixed(3)}, ${vt[2].toFixed(3)});`
         ];
-        return o || e.push(Jr), e;
+        return o || e.push(Kr), e;
     }
-    function eo(o) {
+    function to(o) {
         return o ? [
             "vec3 lNrm = normalize(vVoxelAoWorldNormal);",
             "bool lIsTop    = lNrm.y >  0.5;",
             "bool lIsBottom = lNrm.y < -0.5;",
             "if (lIsBottom) {",
-            `	diffuseColor = vec4(L_CRUST * ${E}, ${ui.toFixed(3)});`,
+            `	diffuseColor = vec4(L_CRUST * ${w}, ${ui.toFixed(3)});`,
             "} else {",
             "float lGlow = 0.0;",
             "if (lIsTop) {",
@@ -4122,7 +4125,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "	lGlow = clamp(lFallA * 0.65 + lFallB * 0.35, 0.0, 1.0);",
             "}",
             "vec3 lColor = mix(L_MID, L_BRIGHT, lGlow * 0.7);",
-            `lColor *= ${E};`,
+            `lColor *= ${w};`,
             `diffuseColor = vec4(lColor, ${ci.toFixed(3)});`,
             "}"
         ] : [
@@ -4132,11 +4135,11 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "float lGlowMask  = 0.0;",
             "float lCrustMask = 0.0;",
             "if (lIsBottom) {",
-            `	diffuseColor = vec4(L_CRUST * ${E}, ${ui.toFixed(3)});`,
+            `	diffuseColor = vec4(L_CRUST * ${w}, ${ui.toFixed(3)});`,
             "} else {",
             "if (lIsTop) {",
-            `	vec2 lUvCrust = vVoxelAoWorldPosition.xz / ${Br.toFixed(3)};`,
-            `	vec2 lUvGlow  = vVoxelAoWorldPosition.xz / ${Vr.toFixed(3)};`,
+            `	vec2 lUvCrust = vVoxelAoWorldPosition.xz / ${Vr.toFixed(3)};`,
+            `	vec2 lUvGlow  = vVoxelAoWorldPosition.xz / ${Gr.toFixed(3)};`,
             "	vec2 lUvCrustW = lUvCrust + vec2(",
             "		sin(uLavaTime * 0.28 + lUvCrust.y * 3.1) * 0.11,",
             "		cos(uLavaTime * 0.23 + lUvCrust.x * 2.8) * 0.11",
@@ -4165,58 +4168,58 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "}",
             "vec3 lBodyColor = mix(L_MID, L_BRIGHT, lGlowMask);",
             "vec3 lColor     = mix(lBodyColor, L_CRUST, lCrustMask);",
-            `lColor *= ${E};`,
+            `lColor *= ${w};`,
             `diffuseColor = vec4(lColor, ${ci.toFixed(3)});`,
             "}"
         ];
     }
-    function to() {
+    function io() {
         return [
             "float lavaEmissivePulse = 0.78 + 0.22 * sin(uLavaTime * 1.05);",
             "totalEmissiveRadiance *= lavaEmissivePulse;"
         ];
     }
-    function io(o, e, t, i, n, s) {
+    function no(o, e, t, i, n, s) {
         o.onBeforeCompile = (r)=>{
             V(r, t), r.uniforms.uLavaTime = e, ie(r, i), Y(r, n), r.vertexShader = r.vertexShader.replace("#include <common>", [
                 "#include <common>",
-                ...Kr(),
+                ...Qr(),
                 ...Q,
                 ...G
             ].join(`
 `)), r.vertexShader = r.vertexShader.replace("#include <begin_vertex>", [
                 "#include <begin_vertex>",
-                ...Qr(s),
+                ...jr(s),
                 ...j,
                 ...$
             ].join(`
 `)), r.fragmentShader = r.fragmentShader.replace("#include <common>", [
                 "#include <common>",
-                ...jr(s),
+                ...eo(s),
                 ...ee,
                 ...q
             ].join(`
-`)), r.fragmentShader = r.fragmentShader.replace("#include <color_fragment>", eo(s).join(`
-`)), r.fragmentShader = r.fragmentShader.replace("#include <emissivemap_fragment>", to().join(`
+`)), r.fragmentShader = r.fragmentShader.replace("#include <color_fragment>", to(s).join(`
+`)), r.fragmentShader = r.fragmentShader.replace("#include <emissivemap_fragment>", io().join(`
 `)), r.fragmentShader = r.fragmentShader.replace("#include <clipping_planes_fragment>", X.join(`
 `)), r.fragmentShader = r.fragmentShader.replace("#include <dithering_fragment>", te.join(`
 `));
         };
     }
-    const no = (o)=>{
+    const so = (o)=>{
         const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = {
             value: 0
-        }, r = new R({
+        }, r = new L({
             color: Bi,
-            emissive: new le(Yr),
-            emissiveIntensity: Zr,
-            roughness: qr,
-            metalness: Xr,
+            emissive: new le(Zr),
+            emissiveIntensity: Jr,
+            roughness: Xr,
+            metalness: Yr,
             vertexColors: !1,
             transparent: !0,
             depthWrite: !0
         });
-        return io(r, s, t, e, i, n), {
+        return no(r, s, t, e, i, n), {
             material: r,
             onAnimationFrame: (h)=>{
                 s.value = h * .001;
@@ -4225,7 +4228,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             receiveShadow: !0,
             renderOrder: 1
         };
-    }, so = {
+    }, ro = {
         bucketKey: "lava_245",
         occlusionGroup: "lava_245",
         shaderVersion: 4,
@@ -4236,14 +4239,14 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         },
         passable: !0,
         lightEmission: "#ff5a10",
-        factory: no,
+        factory: so,
         special: {
             paletteIndex: 245,
             label: "Lava",
             swatchColor: Bi,
             category: "liquids"
         }
-    }, ro = "/materials/leaves_252/leaves_256x256.png", oo = "#3f8f2a", ao = 1, lo = .8, ho = 0, Vi = .5, co = $e(ro), Gi = [
+    }, oo = "/materials/leaves_252/leaves_256x256.png", ao = "#3f8f2a", lo = 1, ho = .8, co = 0, Vi = .5, uo = $e(oo), Gi = [
         "uniform sampler2D leavesMap;",
         "vec2 getLeavesUv(vec3 worldPosition, vec3 worldNormal) {",
         "	vec3 n = abs(normalize(worldNormal));",
@@ -4251,8 +4254,8 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         "	if (n.x >= n.z) return worldPosition.zy;",
         "	return worldPosition.xy;",
         "}"
-    ], $i = ao.toFixed(1);
-    function uo(o, e, t, i, n, s) {
+    ], $i = lo.toFixed(1);
+    function fo(o, e, t, i, n, s) {
         o.onBeforeCompile = (r)=>{
             V(r, t), r.uniforms.leavesMap = {
                 value: e
@@ -4270,7 +4273,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             ].join(`
 `)), r.fragmentShader = r.fragmentShader.replace("#include <common>", [
                 "#include <common>",
-                ...N(s),
+                ...z(s),
                 ...Gi,
                 ...ee,
                 ...q
@@ -4280,14 +4283,14 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
                 `vec4 leavesTexel = texture2D(leavesMap, getLeavesUv(vVoxelAoWorldPosition, vVoxelAoWorldNormal) * ${$i});`,
                 "diffuseColor.rgb *= leavesTexel.rgb;",
                 "diffuseColor.a *= leavesTexel.a;",
-                `diffuseColor.rgb *= ${E};`
+                `diffuseColor.rgb *= ${w};`
             ].join(`
 `)), r.fragmentShader = r.fragmentShader.replace("#include <clipping_planes_fragment>", X.join(`
 `)), r.fragmentShader = r.fragmentShader.replace("#include <dithering_fragment>", te.join(`
 `));
         };
     }
-    function fo(o) {
+    function mo(o) {
         const e = new xn({
             depthPacking: 3201,
             alphaTest: Vi,
@@ -4319,22 +4322,22 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
 `));
         }, e.customProgramCacheKey = ()=>"terrain-leaves_252-depth-v1", e;
     }
-    const mo = (o)=>{
-        const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = co(n), r = new R({
-            roughness: lo,
-            metalness: ho,
+    const po = (o)=>{
+        const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = uo(n), r = new L({
+            roughness: ho,
+            metalness: co,
             vertexColors: !1,
             alphaTest: Vi,
             side: 2
         });
-        return uo(r, s, t, e, i, n), {
+        return fo(r, s, t, e, i, n), {
             material: r,
             castShadow: !0,
             receiveShadow: !0,
-            customDepthMaterial: fo(s),
+            customDepthMaterial: mo(s),
             renderOrder: 2
         };
-    }, po = {
+    }, go = {
         bucketKey: "leaves_252",
         occlusionGroup: "leaves_252",
         shaderVersion: 1,
@@ -4342,28 +4345,28 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             vertexColors: !1
         },
         seeThrough: !0,
-        factory: mo,
+        factory: po,
         special: {
             paletteIndex: 252,
             label: "Leaves",
-            swatchColor: oo,
+            swatchColor: ao,
             category: "nature"
         }
-    }, zt = "#ffd166", go = .35, xo = 0, vo = 3.5, yo = (o)=>{
-        const { heroOcclusion: e } = o, t = new R({
-            color: zt,
-            emissive: zt,
-            emissiveIntensity: vo,
-            roughness: go,
-            metalness: xo,
+    }, Nt = "#ffd166", xo = .35, vo = 0, yo = 3.5, _o = (o)=>{
+        const { heroOcclusion: e } = o, t = new L({
+            color: Nt,
+            emissive: Nt,
+            emissiveIntensity: yo,
+            roughness: xo,
+            metalness: vo,
             vertexColors: !1
         });
-        return ki(t, e), {
+        return Di(t, e), {
             material: t,
             castShadow: !1,
             receiveShadow: !1
         };
-    }, _o = {
+    }, So = {
         bucketKey: "light_243",
         occlusionGroup: "solid",
         shaderVersion: 3,
@@ -4372,11 +4375,11 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         },
         passable: !0,
         lightEmission: "#ffe0b0",
-        factory: yo,
+        factory: _o,
         special: {
             paletteIndex: 243,
             label: "Light",
-            swatchColor: zt
+            swatchColor: Nt
         }
     }, qi = "#A8B8C8", yt = .5, _t = [
         .8,
@@ -4386,7 +4389,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         .22,
         .3,
         .45
-    ], So = .35, Mo = 0, wo = [
+    ], Mo = .35, bo = 0, Fo = [
         "mat2 silverRot(float a) { return mat2(sin(a), cos(a), -cos(a), sin(a)); }",
         "float silverNoise(in vec2 x) { return smoothstep(0.,1.,sin(1.5*x.x)*sin(1.5*x.y)); }",
         "float silverFbm(vec2 p) {",
@@ -4421,25 +4424,25 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         "}"
     ].join(`
 `);
-    function Fo() {
+    function Eo() {
         return [
             ...W
         ];
     }
-    function bo() {
+    function wo() {
         return [
             ...B
         ];
     }
-    function Eo(o) {
+    function Ao(o) {
         return [
-            ...N(o),
-            wo,
+            ...z(o),
+            Fo,
             `const vec3 S_COL1 = vec3(${_t[0].toFixed(3)}, ${_t[1].toFixed(3)}, ${_t[2].toFixed(3)});`,
             `const vec3 S_COL2 = vec3(${St[0].toFixed(3)}, ${St[1].toFixed(3)}, ${St[2].toFixed(3)});`
         ];
     }
-    function Ao(o) {
+    function Co(o) {
         const e = [
             "vec3 sNrm = normalize(vVoxelAoWorldNormal);",
             "bool sIsBottom = sNrm.y < -0.5;",
@@ -4460,54 +4463,54 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "	sC += S_COL2 * pow(smoothstep(0., 0.8, dot(sQ, sR)*0.6), 3.) * 1.5;",
             "	sC *= pow(dot(sQ, sR) + 0.3, 3.);",
             "	sC *= sF * 1.5;",
-            `	sC *= ${E};`,
+            `	sC *= ${w};`,
             "	diffuseColor = vec4(sC, 1.0);"
         ];
         return [
             ...e,
             "if (sIsBottom) {",
-            `	diffuseColor = vec4(S_COL2 * 0.3 * ${E}, 1.0);`,
+            `	diffuseColor = vec4(S_COL2 * 0.3 * ${w}, 1.0);`,
             "} else {",
             ...i,
             "}"
         ];
     }
-    function Co(o, e, t, i, n) {
+    function To(o, e, t, i, n) {
         o.onBeforeCompile = (s)=>{
             V(s, e), ie(s, t), Y(s, i), s.vertexShader = s.vertexShader.replace("#include <common>", [
                 "#include <common>",
-                ...Fo(),
+                ...Eo(),
                 ...Q,
                 ...G
             ].join(`
 `)), s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", [
                 "#include <begin_vertex>",
-                ...bo(),
+                ...wo(),
                 ...j,
                 ...$
             ].join(`
 `)), s.fragmentShader = s.fragmentShader.replace("#include <common>", [
                 "#include <common>",
-                ...Eo(n),
+                ...Ao(n),
                 ...ee,
                 ...q
             ].join(`
-`)), s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", Ao(n).join(`
+`)), s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", Co(n).join(`
 `)), s.fragmentShader = s.fragmentShader.replace("#include <clipping_planes_fragment>", X.join(`
 `)), s.fragmentShader = s.fragmentShader.replace("#include <dithering_fragment>", te.join(`
 `));
         };
     }
-    const To = (o)=>{
-        const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = new R({
+    const Lo = (o)=>{
+        const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = new L({
             color: qi,
-            roughness: So,
-            metalness: Mo,
+            roughness: Mo,
+            metalness: bo,
             vertexColors: !1,
             transparent: !1,
             depthWrite: !0
         });
-        return Co(s, t, e, i, n), {
+        return To(s, t, e, i, n), {
             material: s,
             castShadow: !0,
             receiveShadow: !0,
@@ -4522,15 +4525,15 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             preserveVoxelFaces: !1,
             deformSurface: !1
         },
-        factory: To,
+        factory: Lo,
         special: {
             paletteIndex: 248,
             label: "Silver",
             swatchColor: qi,
             category: "metals"
         }
-    }, Lo = "/materials/bricks_240/bricks_256x256.png", Oo = "#8f8f8f", Io = 1, zo = $e(Lo);
-    function No() {
+    }, Oo = "/materials/bricks_240/bricks_256x256.png", Io = "#8f8f8f", No = 1, zo = $e(Oo);
+    function Do() {
         return [
             ...W
         ];
@@ -4540,9 +4543,9 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             ...B
         ];
     }
-    function Do(o) {
+    function Ho(o) {
         return [
-            ...N(o),
+            ...z(o),
             "uniform sampler2D stoneBricksMap;",
             "vec2 getStoneBricksUv(vec3 worldPosition, vec3 worldNormal) {",
             "	vec3 n = abs(normalize(worldNormal));",
@@ -4552,14 +4555,14 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "}"
         ];
     }
-    function Ho() {
+    function Po() {
         return [
             "#include <color_fragment>",
-            `vec2 stoneBricksUv = getStoneBricksUv(vVoxelAoWorldPosition, vVoxelAoWorldNormal) * ${Io.toFixed(1)};`,
+            `vec2 stoneBricksUv = getStoneBricksUv(vVoxelAoWorldPosition, vVoxelAoWorldNormal) * ${No.toFixed(1)};`,
             "vec4 stoneBricksTexel = texture2D(stoneBricksMap, stoneBricksUv);",
             "diffuseColor.rgb *= stoneBricksTexel.rgb;",
             "diffuseColor.a *= stoneBricksTexel.a;",
-            `diffuseColor.rgb *= ${E};`
+            `diffuseColor.rgb *= ${w};`
         ];
     }
     function Uo(o, e, t, i, n, s) {
@@ -4568,7 +4571,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
                 value: e
             }, ie(r, i), Y(r, n), r.vertexShader = r.vertexShader.replace("#include <common>", [
                 "#include <common>",
-                ...No(),
+                ...Do(),
                 ...Q,
                 ...G
             ].join(`
@@ -4580,18 +4583,18 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             ].join(`
 `)), r.fragmentShader = r.fragmentShader.replace("#include <common>", [
                 "#include <common>",
-                ...Do(s),
+                ...Ho(s),
                 ...ee,
                 ...q
             ].join(`
 `)), r.fragmentShader = r.fragmentShader.replace("#include <clipping_planes_fragment>", X.join(`
-`)), r.fragmentShader = r.fragmentShader.replace("#include <color_fragment>", Ho().join(`
+`)), r.fragmentShader = r.fragmentShader.replace("#include <color_fragment>", Po().join(`
 `)), r.fragmentShader = r.fragmentShader.replace("#include <dithering_fragment>", te.join(`
 `));
         };
     }
-    const Po = (o)=>{
-        const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = zo(n), r = new R({
+    const Wo = (o)=>{
+        const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = zo(n), r = new L({
             roughness: ge.ROUGHNESS,
             metalness: ge.METALNESS,
             vertexColors: !1
@@ -4601,25 +4604,25 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             castShadow: !0,
             receiveShadow: !0
         };
-    }, Wo = {
+    }, Bo = {
         bucketKey: "stonebricks_240",
         occlusionGroup: "solid",
         shaderVersion: 5,
         geometry: {
             vertexColors: !1
         },
-        factory: Po,
+        factory: Wo,
         special: {
             paletteIndex: 240,
             label: "Stone Bricks",
-            swatchColor: Oo,
+            swatchColor: Io,
             category: "buildings"
         }
-    }, Bo = "#1a6699", Vo = 2, Go = 1.1, Mt = [
+    }, Vo = "#1a6699", Go = 2, $o = 1.1, Mt = [
         .9,
         .9,
         .95
-    ], wt = [
+    ], bt = [
         .1,
         .4,
         .6
@@ -4627,7 +4630,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         0,
         .2,
         .4
-    ], xi = .86, vi = .75, yi = .48, $o = .115, qo = .045, _i = 2.4, Si = 1.6, Mi = .8, wi = 1.2, Fi = 1.4, Xo = .2, Yo = 0, Zo = [
+    ], xi = .86, vi = .75, yi = .48, qo = .115, Xo = .045, _i = 2.4, Si = 1.6, Mi = .8, bi = 1.2, Fi = 1.4, Yo = .2, Zo = 0, Jo = [
         "float waterVoronoi(vec2 uv) {",
         "	vec2 i = floor(uv);",
         "	vec2 f = fract(uv);",
@@ -4649,15 +4652,15 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         "}"
     ].join(`
 `);
-    function Jo() {
+    function Ko() {
         return [
             "attribute float surfaceDeformStrength;",
             ...W,
             "uniform float uWaterTime;"
         ];
     }
-    function Ko(o) {
-        const e = o ? qo : $o;
+    function Qo(o) {
+        const e = o ? Xo : qo;
         return [
             "vec3 waterWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;",
             `float waterRippleA = sin(waterWorld.x * ${_i.toFixed(3)} + uWaterTime * ${Si.toFixed(3)});`,
@@ -4667,23 +4670,23 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             ...B
         ];
     }
-    function Qo(o) {
+    function jo(o) {
         const e = [
-            ...N(o),
+            ...z(o),
             "uniform float uWaterTime;",
             `const vec3 W_FOAM = vec3(${Mt[0].toFixed(3)}, ${Mt[1].toFixed(3)}, ${Mt[2].toFixed(3)});`,
-            `const vec3 W_MAIN = vec3(${wt[0].toFixed(3)}, ${wt[1].toFixed(3)}, ${wt[2].toFixed(3)});`,
+            `const vec3 W_MAIN = vec3(${bt[0].toFixed(3)}, ${bt[1].toFixed(3)}, ${bt[2].toFixed(3)});`,
             `const vec3 W_DARK = vec3(${Ft[0].toFixed(3)}, ${Ft[1].toFixed(3)}, ${Ft[2].toFixed(3)});`
         ];
-        return o || e.push(Zo), e;
+        return o || e.push(Jo), e;
     }
-    function jo(o) {
+    function ea(o) {
         return o ? [
             "vec3 wNrm = normalize(vVoxelAoWorldNormal);",
             "bool wIsTopSurface = wNrm.y > 0.5;",
             "bool wIsBottomSurface = wNrm.y < -0.5;",
             "if (wIsBottomSurface) {",
-            `	diffuseColor = vec4(W_MAIN * ${E}, ${yi.toFixed(3)});`,
+            `	diffuseColor = vec4(W_MAIN * ${w}, ${yi.toFixed(3)});`,
             "} else {",
             "float wWave = 0.0;",
             "float wFoamMask = 0.0;",
@@ -4693,7 +4696,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "	wFoamMask = smoothstep(0.88, 1.0, wWave);",
             "} else {",
             "	float wFallH = (abs(wNrm.x) > abs(wNrm.z)) ? vVoxelAoWorldPosition.z : vVoxelAoWorldPosition.x;",
-            `	vec2 wFallUv = vec2(wFallH / ${Mi.toFixed(3)}, vVoxelAoWorldPosition.y / ${wi.toFixed(3)} + uWaterTime * ${Fi.toFixed(3)});`,
+            `	vec2 wFallUv = vec2(wFallH / ${Mi.toFixed(3)}, vVoxelAoWorldPosition.y / ${bi.toFixed(3)} + uWaterTime * ${Fi.toFixed(3)});`,
             "	float wFallColumn = sin(wFallUv.x * 6.283);",
             "	float wFallA = 0.5 + 0.5 * sin(wFallUv.y * 6.283 + wFallColumn * 1.1);",
             "	float wFallB = 0.5 + 0.5 * sin(wFallUv.y * 11.0 + wFallUv.x * 2.3);",
@@ -4702,7 +4705,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "}",
             "vec3 wBody = mix(W_DARK, W_MAIN, wWave);",
             "vec3 wColor = mix(wBody, W_FOAM, wFoamMask * 0.65);",
-            `wColor *= ${E};`,
+            `wColor *= ${w};`,
             `float wAlpha = mix(${xi.toFixed(3)}, ${vi.toFixed(3)}, wFoamMask);`,
             "diffuseColor = vec4(wColor, wAlpha);",
             "}"
@@ -4714,11 +4717,11 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "float wFoamMask = 0.0;",
             "float wFoamHalo = 0.0;",
             "if (wIsBottomSurface) {",
-            `	diffuseColor = vec4(W_MAIN * ${E}, ${yi.toFixed(3)});`,
+            `	diffuseColor = vec4(W_MAIN * ${w}, ${yi.toFixed(3)});`,
             "} else {",
             "if (wIsTopSurface) {",
-            `	vec2 wUvFoam   = vVoxelAoWorldPosition.xz / ${Vo.toFixed(3)};`,
-            `	vec2 wUvRipple = vVoxelAoWorldPosition.xz / ${Go.toFixed(3)};`,
+            `	vec2 wUvFoam   = vVoxelAoWorldPosition.xz / ${Go.toFixed(3)};`,
+            `	vec2 wUvRipple = vVoxelAoWorldPosition.xz / ${$o.toFixed(3)};`,
             "	vec2 wUvFoamD = wUvFoam + vec2(",
             "		sin(uWaterTime * 2.0 + wUvFoam.y * 5.0) * 0.10,",
             "		cos(uWaterTime * 2.0 + wUvFoam.x * 5.0) * 0.10",
@@ -4735,7 +4738,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "} else {",
             "	float wFallH = (abs(wNrm.x) > abs(wNrm.z)) ? vVoxelAoWorldPosition.z : vVoxelAoWorldPosition.x;",
             "	float wFallV = vVoxelAoWorldPosition.y;",
-            `	vec2 wUvRipple = vec2(wFallH / ${Mi.toFixed(3)}, wFallV / ${wi.toFixed(3)} + uWaterTime * ${Fi.toFixed(3)});`,
+            `	vec2 wUvRipple = vec2(wFallH / ${Mi.toFixed(3)}, wFallV / ${bi.toFixed(3)} + uWaterTime * ${Fi.toFixed(3)});`,
             "	vec2 wUvRippleD = wUvRipple + vec2(",
             "		cos(wUvRipple.y * 4.2 + uWaterTime * 1.2) * 0.08,",
             "		sin(wUvRipple.x * 3.0 + uWaterTime * 1.4) * 0.20",
@@ -4746,49 +4749,49 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "vec3 wBody = mix(W_DARK, W_MAIN, wRippleMask);",
             "vec3 wColor = mix(wBody, W_FOAM, wFoamMask);",
             "wColor *= 1.0 - wFoamHalo * 0.10;",
-            `wColor *= ${E};`,
+            `wColor *= ${w};`,
             `float wAlpha = mix(${xi.toFixed(3)}, ${vi.toFixed(3)}, wFoamMask);`,
             "diffuseColor = vec4(wColor, wAlpha);",
             "}"
         ];
     }
-    function ea(o, e, t, i, n, s) {
+    function ta(o, e, t, i, n, s) {
         o.onBeforeCompile = (r)=>{
             V(r, t), r.uniforms.uWaterTime = e, ie(r, i), Y(r, n), r.vertexShader = r.vertexShader.replace("#include <common>", [
                 "#include <common>",
-                ...Jo(),
+                ...Ko(),
                 ...Q,
                 ...G
             ].join(`
 `)), r.vertexShader = r.vertexShader.replace("#include <begin_vertex>", [
                 "#include <begin_vertex>",
-                ...Ko(s),
+                ...Qo(s),
                 ...j,
                 ...$
             ].join(`
 `)), r.fragmentShader = r.fragmentShader.replace("#include <common>", [
                 "#include <common>",
-                ...Qo(s),
+                ...jo(s),
                 ...ee,
                 ...q
             ].join(`
-`)), r.fragmentShader = r.fragmentShader.replace("#include <color_fragment>", jo(s).join(`
+`)), r.fragmentShader = r.fragmentShader.replace("#include <color_fragment>", ea(s).join(`
 `)), r.fragmentShader = r.fragmentShader.replace("#include <clipping_planes_fragment>", X.join(`
 `)), r.fragmentShader = r.fragmentShader.replace("#include <dithering_fragment>", te.join(`
 `));
         };
     }
-    const ta = (o)=>{
+    const ia = (o)=>{
         const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = {
             value: 0
-        }, r = new R({
-            roughness: Xo,
-            metalness: Yo,
+        }, r = new L({
+            roughness: Yo,
+            metalness: Zo,
             vertexColors: !1,
             transparent: !0,
             depthWrite: !0
         });
-        return ea(r, s, t, e, i, n), {
+        return ta(r, s, t, e, i, n), {
             material: r,
             onAnimationFrame: (h)=>{
                 s.value = h * .001;
@@ -4797,7 +4800,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             receiveShadow: !0,
             renderOrder: 1
         };
-    }, ia = {
+    }, na = {
         bucketKey: "water_241",
         occlusionGroup: "water_241",
         shaderVersion: 10,
@@ -4807,27 +4810,27 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             deformSurface: !0
         },
         passable: !0,
-        factory: ta,
+        factory: ia,
         special: {
             paletteIndex: 241,
             label: "Water",
-            swatchColor: Bo,
+            swatchColor: Vo,
             category: "liquids"
         }
-    }, na = "/materials/wood_244/wood_256x256.png", sa = "#8b5a2b", ra = 1, oa = $e(na);
-    function aa() {
+    }, sa = "/materials/wood_244/wood_256x256.png", ra = "#8b5a2b", oa = 1, aa = $e(sa);
+    function la() {
         return [
             ...W
         ];
     }
-    function la() {
+    function ha() {
         return [
             ...B
         ];
     }
-    function ha(o) {
+    function ca(o) {
         return [
-            ...N(o),
+            ...z(o),
             "uniform sampler2D woodMap;",
             "vec2 getWoodUv(vec3 worldPosition, vec3 worldNormal) {",
             "	vec3 n = abs(normalize(worldNormal));",
@@ -4837,85 +4840,85 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             "}"
         ];
     }
-    function ca() {
+    function ua() {
         return [
             "#include <color_fragment>",
-            `vec2 woodUv = getWoodUv(vVoxelAoWorldPosition, vVoxelAoWorldNormal) * ${ra.toFixed(1)};`,
+            `vec2 woodUv = getWoodUv(vVoxelAoWorldPosition, vVoxelAoWorldNormal) * ${oa.toFixed(1)};`,
             "vec4 woodTexel = texture2D(woodMap, woodUv);",
             "diffuseColor.rgb *= woodTexel.rgb;",
             "diffuseColor.a *= woodTexel.a;",
-            `diffuseColor.rgb *= ${E};`
+            `diffuseColor.rgb *= ${w};`
         ];
     }
-    function ua(o, e, t, i, n, s) {
+    function da(o, e, t, i, n, s) {
         o.onBeforeCompile = (r)=>{
             V(r, t), r.uniforms.woodMap = {
                 value: e
             }, ie(r, i), Y(r, n), r.vertexShader = r.vertexShader.replace("#include <common>", [
                 "#include <common>",
-                ...aa(),
+                ...la(),
                 ...Q,
                 ...G
             ].join(`
 `)), r.vertexShader = r.vertexShader.replace("#include <begin_vertex>", [
                 "#include <begin_vertex>",
-                ...la(),
+                ...ha(),
                 ...j,
                 ...$
             ].join(`
 `)), r.fragmentShader = r.fragmentShader.replace("#include <common>", [
                 "#include <common>",
-                ...ha(s),
+                ...ca(s),
                 ...ee,
                 ...q
             ].join(`
-`)), r.fragmentShader = r.fragmentShader.replace("#include <color_fragment>", ca().join(`
+`)), r.fragmentShader = r.fragmentShader.replace("#include <color_fragment>", ua().join(`
 `)), r.fragmentShader = r.fragmentShader.replace("#include <clipping_planes_fragment>", X.join(`
 `)), r.fragmentShader = r.fragmentShader.replace("#include <dithering_fragment>", te.join(`
 `));
         };
     }
-    const da = (o)=>{
-        const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = oa(n), r = new R({
+    const fa = (o)=>{
+        const { movementHighlight: e, voxelAo: t, heroOcclusion: i, performanceMode: n = !1 } = o, s = aa(n), r = new L({
             roughness: ge.ROUGHNESS,
             metalness: ge.METALNESS,
             vertexColors: !1
         });
-        return ua(r, s, t, e, i, n), {
+        return da(r, s, t, e, i, n), {
             material: r,
             castShadow: !0,
             receiveShadow: !0
         };
-    }, fa = {
+    }, ma = {
         bucketKey: "wood_244",
         occlusionGroup: "solid",
         shaderVersion: 4,
         geometry: {
             vertexColors: !1
         },
-        factory: da,
+        factory: fa,
         special: {
             paletteIndex: 244,
             label: "Wood",
-            swatchColor: sa,
+            swatchColor: ra,
             category: "nature"
         }
     }, Ht = [
         Be,
-        Wo,
-        ia,
-        Ar,
-        _o,
-        fa,
-        so,
-        Ys,
-        or,
+        Bo,
+        na,
+        Cr,
+        So,
+        ma,
+        ro,
+        Zs,
+        ar,
         Ro,
-        Wr,
-        Ss,
-        Ws,
-        po,
-        is
+        Br,
+        Ms,
+        Bs,
+        go,
+        ns
     ], ne = Ht.filter((o)=>o.special !== void 0);
     ne.map((o)=>({
             index: o.special.paletteIndex,
@@ -4923,39 +4926,39 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             color: o.special.swatchColor,
             category: o.special.category ?? "miscellaneous"
         }));
-    const ma = new Map(ne.map((o)=>[
+    const pa = new Map(ne.map((o)=>[
             o.special.paletteIndex,
             o.bucketKey
-        ])), pa = Be.occlusionGroup ?? Be.bucketKey, ga = new Map(ne.map((o)=>[
+        ])), ga = Be.occlusionGroup ?? Be.bucketKey, xa = new Map(ne.map((o)=>[
             o.special.paletteIndex,
             o.occlusionGroup ?? o.bucketKey
-        ])), Ut = new Map(ne.map((o)=>[
+        ])), Pt = new Map(ne.map((o)=>[
             o.special.paletteIndex,
             o.geometry
-        ])), Pt = Be.geometry, Xi = new Set(ne.filter((o)=>o.passable === !0).map((o)=>o.special.paletteIndex));
-    function xa(o) {
+        ])), Ut = Be.geometry, Xi = new Set(ne.filter((o)=>o.passable === !0).map((o)=>o.special.paletteIndex));
+    function va(o) {
         return Xi.has(o);
     }
-    const Yi = new Set(ne.filter((o)=>o.seeThrough === !0).map((o)=>o.special.paletteIndex)), va = new Set(ne.filter((o)=>o.volumetric === !0).map((o)=>o.special.paletteIndex));
-    function ya(o) {
-        return va.has(o);
-    }
+    const Yi = new Set(ne.filter((o)=>o.seeThrough === !0).map((o)=>o.special.paletteIndex)), ya = new Set(ne.filter((o)=>o.volumetric === !0).map((o)=>o.special.paletteIndex));
     function _a(o) {
-        return ma.get(o) ?? "default";
+        return ya.has(o);
     }
     function Sa(o) {
-        return ga.get(o) ?? pa;
+        return pa.get(o) ?? "default";
     }
     function Ma(o) {
-        return (Ut.get(o) ?? Pt)?.deformSurface === !0;
+        return xa.get(o) ?? ga;
     }
-    function wa(o) {
-        return (Ut.get(o) ?? Pt)?.vertexColors !== !1;
+    function ba(o) {
+        return (Pt.get(o) ?? Ut)?.deformSurface === !0;
     }
     function Fa(o) {
-        return (Ut.get(o) ?? Pt)?.preserveVoxelFaces === !0;
+        return (Pt.get(o) ?? Ut)?.vertexColors !== !1;
     }
-    function ba() {
+    function Ea(o) {
+        return (Pt.get(o) ?? Ut)?.preserveVoxelFaces === !0;
+    }
+    function wa() {
         const o = new Map, e = [], t = (d)=>{
             let p = o.get(d);
             return p === void 0 && (p = e.length, o.set(d, p), e.push(d)), p;
@@ -4972,7 +4975,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
                 p & 255
             ], d.special.paletteIndex * 3);
         }
-        for(let d = 0; d < 256; d++)s[d] = t(_a(d)), r[d] = n(Sa(d)), a[d] = wa(d) ? 1 : 0, h[d] = Ma(d) ? 1 : 0, l[d] = Fa(d) ? 1 : 0, c[d] = ya(d) ? 1 : 0, u[d] = xa(d) ? 1 : 0, m[d] = u[d] || c[d] || Yi.has(d) ? 0 : 1;
+        for(let d = 0; d < 256; d++)s[d] = t(Sa(d)), r[d] = n(Ma(d)), a[d] = Fa(d) ? 1 : 0, h[d] = ba(d) ? 1 : 0, l[d] = Ea(d) ? 1 : 0, c[d] = _a(d) ? 1 : 0, u[d] = va(d) ? 1 : 0, m[d] = u[d] || c[d] || Yi.has(d) ? 0 : 1;
         return {
             bucketId: s,
             occlusionId: r,
@@ -4986,16 +4989,16 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             bucketKeyById: e
         };
     }
-    const re = ba(), Ea = new Map(ne.map((o)=>[
+    const re = wa(), Aa = new Map(ne.map((o)=>[
             o.special.paletteIndex,
             parseInt(o.special.swatchColor.slice(1), 16)
         ]));
-    wn({
+    bn({
         passableIndices: Xi,
         seeThroughIndices: Yi,
-        editorColors: Ea
+        editorColors: Aa
     });
-    function Aa(o) {
+    function Ca(o) {
         const { bucketKey: e, shaderVersion: t, factory: i } = o;
         return (n)=>{
             const s = i(n), r = [
@@ -5007,7 +5010,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             if (s.material.customProgramCacheKey = ()=>r, !n.performanceMode) {
                 const a = s.material.onBeforeCompile;
                 s.material.onBeforeCompile = (h, l)=>{
-                    a.call(s.material, h, l), Cn(h, n.voxelAo);
+                    a.call(s.material, h, l), Tn(h, n.voxelAo);
                 };
             }
             return s.material.needsUpdate = !0, s;
@@ -5027,17 +5030,17 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
     }
     new Map(Ht.filter((o)=>o.factory !== void 0).map((o)=>[
             o.bucketKey,
-            Aa(o)
+            Ca(o)
         ]));
     new Map(ne.filter((o)=>o.surroundingsFactory !== void 0).map((o)=>[
             o.special.paletteIndex,
             o.surroundingsFactory
         ]));
-    const bi = 1;
-    function Ca(o) {
-        return Math.max(bi, o.Resolution ?? bi);
+    const Ei = 1;
+    function Ta(o) {
+        return Math.max(Ei, o.Resolution ?? Ei);
     }
-    const qe = 12, Ei = .22, Ta = .88, Ra = .18, Ai = .34, La = .9, Oa = .98, Ia = [
+    const qe = 12, wi = .22, La = .88, Ra = .18, Ai = .34, Oa = .9, Ia = .98, Na = [
         [
             0,
             null
@@ -5053,11 +5056,11 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
                 e * 20
             ])
     ];
-    function bt(o) {
+    function Et(o) {
         const e = Math.max(0, Math.min(1, o));
         return e <= .0031308 ? 12.92 * e : 1.055 * Math.pow(e, 1 / 2.4) - .055;
     }
-    function Et(o) {
+    function wt(o) {
         return Math.round(Math.max(0, Math.min(1, o)) * 255).toString(16).padStart(2, "0");
     }
     function Zi(o, e, t) {
@@ -5069,10 +5072,10 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         ];
     }
     function za(o, e, t) {
-        const [i, n, s] = Zi(o, e, t), r = bt(i), a = bt(n), h = bt(s);
-        return `#${Et(r)}${Et(a)}${Et(h)}`;
+        const [i, n, s] = Zi(o, e, t), r = Et(i), a = Et(n), h = Et(s);
+        return `#${wt(r)}${wt(a)}${wt(h)}`;
     }
-    function Na(o, e, t) {
+    function Da(o, e, t) {
         const [i, n, s] = Zi(o, e, t);
         return i >= 0 && i <= 1 && n >= 0 && n <= 1 && s >= 0 && s <= 1;
     }
@@ -5080,28 +5083,28 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         let t = 0, i = .4;
         for(let n = 0; n < 16; n++){
             const s = (t + i) / 2;
-            Na(o, s, e) ? t = s : i = s;
+            Da(o, s, e) ? t = s : i = s;
         }
-        return t * Oa;
+        return t * Ia;
     }
     function Ji(o) {
         const e = o / (qe - 1);
-        return Ei + e * (Ta - Ei);
+        return wi + e * (La - wi);
     }
-    function Da(o, e, t) {
+    function Ha(o, e, t) {
         if (e <= 0 || t === null) return 0;
-        const i = o / (qe - 1), n = Math.pow(Math.sin(Math.PI * i), La), s = e * (Ai + (1 - Ai) * n);
+        const i = o / (qe - 1), n = Math.pow(Math.sin(Math.PI * i), Oa), s = e * (Ai + (1 - Ai) * n);
         return Math.min(s, ka(Ji(o), t));
     }
-    function Ha() {
+    function Pa() {
         const o = [];
-        for (const [e, t] of Ia)for(let i = 0; i < qe; i++){
-            const n = Ji(i), s = Da(i, e, t);
+        for (const [e, t] of Na)for(let i = 0; i < qe; i++){
+            const n = Ji(i), s = Ha(i, e, t);
             o.push(za(n, s, t ?? 0));
         }
         return o;
     }
-    const Ve = Ha(), Ki = qe - 1;
+    const Ve = Pa(), Ki = qe - 1;
     function Ua(o) {
         return Ve[o] ?? Ve[Ki];
     }
@@ -5113,7 +5116,7 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             b: parseInt(e.slice(4, 6), 16)
         };
     }
-    function Pa(o) {
+    function Wa(o) {
         return `#${(o & 16777215).toString(16).padStart(6, "0")}`;
     }
     function At(o) {
@@ -5128,12 +5131,12 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
             .0259040371 * r + .7827717662 * a - .808675766 * h
         ];
     }
-    function Wa(o) {
+    function Ba(o) {
         const e = Fn(o);
         return e !== void 0 ? e : parseInt(Ua(o).slice(1), 16);
     }
-    function Ba(o) {
-        const { r: e, g: t, b: i } = Ci(Pa(o)), [n, s, r] = Ti(e, t, i);
+    function Va(o) {
+        const { r: e, g: t, b: i } = Ci(Wa(o)), [n, s, r] = Ti(e, t, i);
         let a = Ki, h = 1 / 0;
         for(let l = 0; l < Ve.length; l++){
             const c = Ci(Ve[l]), [u, m, f] = Ti(c.r, c.g, c.b), d = n - u, p = s - m, x = r - f, g = d * d + p * p + x * x;
@@ -5141,73 +5144,73 @@ diffuseColor.rgb *= ${E};`), s.fragmentShader = s.fragmentShader.replace("#inclu
         }
         return a;
     }
-    function Va(o) {
+    function Ga(o) {
         const e = Math.floor(o);
-        return e >= 0 && e <= 255 ? e : Ba(o);
+        return e >= 0 && e <= 255 ? e : Va(o);
     }
-    const Ga = re.bucketKeyById;
-    let Ue = null;
-    function $a() {
-        return Ue || (Ue = (async ()=>{
+    const $a = re.bucketKeyById;
+    let Pe = null;
+    function qa() {
+        return Pe || (Pe = (async ()=>{
             const { VoxelMesher: e } = await import("./voxel_mesher-D1vlYdB0.js").then(async (m)=>{
                 await m.__tla;
                 return m;
             }), t = new Float32Array(256 * 3);
             for(let i = 0; i < 256; i++){
-                const n = new le(Wa(Va(i)));
+                const n = new le(Ba(Ga(i)));
                 t[i * 3] = n.r, t[i * 3 + 1] = n.g, t[i * 3 + 2] = n.b;
             }
             return new e(re.bucketId, re.occlusionId, re.usesVertexColors, re.deformsSurface, re.preservesVoxelFaces, re.isVolumetric, t, re.lightBlocks, re.lightEmission);
         })().catch((e)=>{
-            throw Ue = null, e;
-        })), Ue;
+            throw Pe = null, e;
+        })), Pe;
     }
     function K(o) {
         const { buffer: e } = o;
         if (e instanceof ArrayBuffer) return e;
         throw new Error("Cannot transfer SharedArrayBuffer-backed voxel geometry buffers.");
     }
-    function qa(o) {
+    function Xa(o) {
         return o instanceof Error ? o.message : String(o);
     }
-    function Ri(o, e, t) {
+    function Li(o, e, t) {
         self.postMessage({
             buildId: o,
-            error: `Failed to ${e}: ${qa(t)}`
+            error: `Failed to ${e}: ${Xa(t)}`
         });
     }
     self.onmessage = async (o)=>{
         const { buildId: e, terrain: t, voxels: i, performanceMode: n } = o.data;
         let s;
         try {
-            s = await $a();
+            s = await qa();
         } catch (r) {
-            console.error("[voxel-build] WASM mesher init FAILED:", r), Ri(e, "initialize the WebAssembly terrain mesher", r);
+            console.error("[voxel-build] WASM mesher init FAILED:", r), Li(e, "initialize the WebAssembly terrain mesher", r);
             return;
         }
         try {
-            Xa(s, e, t, i, n);
+            Ya(s, e, t, i, n);
         } catch (r) {
-            console.error("[voxel-build] WASM build FAILED:", r), Ri(e, "build the terrain geometry", r);
+            console.error("[voxel-build] WASM build FAILED:", r), Li(e, "build the terrain geometry", r);
         }
     };
-    function Xa(o, e, t, i, n) {
-        const s = Ca(t), r = Math.max(t.Width, t.Height, t.Length) * s, a = Mn(r), h = o.build_from_svo(i, t.Width, t.Height, t.Length, s, a, n ? 0 : We.SKY_RADIUS_TILES, We.GLOW_RADIUS_TILES), l = [], c = [];
+    function Ya(o, e, t, i, n) {
+        const s = Ta(t), r = Math.max(t.Width, t.Height, t.Length) * s, a = Mn(r), h = o.build_from_svo(i, t.Width, t.Height, t.Length, s, a, n ? 0 : We.SKY_RADIUS_TILES, We.GLOW_RADIUS_TILES), l = [], c = [];
         let u, m, f, d, p, x;
         try {
-            const b = h.bucket_count();
-            for(let v = 0; v < b; v++){
-                const S = Ga[h.bucket_id(v)], w = h.take_positions(v), k = h.take_normals(v), L = h.take_colors(v), O = h.take_surface_deform(v), D = h.take_tile_heights(v), H = h.take_highlights(v), U = h.take_indices(v);
+            const E = h.bucket_count();
+            for(let v = 0; v < E; v++){
+                const S = $a[h.bucket_id(v)], b = h.take_positions(v), D = h.take_normals(v), R = h.take_colors(v), O = h.take_surface_deform(v), k = h.take_tile_heights(v), H = h.take_highlights(v), P = h.take_indices(v);
                 l.push({
                     key: S,
-                    positions: w,
-                    normals: k,
-                    colors: L,
+                    positions: b,
+                    normals: D,
+                    colors: R,
                     surfaceDeformStrength: O,
-                    tileHeights: D,
+                    tileHeights: k,
                     highlightStrengths: H,
-                    indices: U
-                }), c.push(K(w)), c.push(K(k)), L && c.push(K(L)), O && c.push(K(O)), c.push(K(D)), c.push(K(H)), c.push(K(U));
+                    indices: P
+                }), c.push(K(b)), c.push(K(D)), R && c.push(K(R)), O && c.push(K(O)), c.push(K(k)), c.push(K(H)), c.push(K(P));
             }
             if (u = h.take_occupancy(), !n) {
                 const v = h.take_sky(), S = h.take_glow();
